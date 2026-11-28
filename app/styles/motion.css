@@ -1,0 +1,79 @@
+@media (prefers-reduced-motion: no-preference) {
+  main li.service-card {
+    animation: none;
+  }
+
+  main li.service-card :is(p, h3, a.text-link) {
+    animation: rise-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}
+
+@layer base {
+  @keyframes rise-up {
+    from {
+      opacity: 0;
+      translate: 0 28px;
+    }
+
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    header :is(a, button),
+    footer :is(a, p),
+    main :is(h1, h2, h3, p, li, figure, [data-reveal]) {
+      animation: rise-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+
+    header :is(a, button),
+    main > section:first-of-type :is(h1, h2, h3, p, li, figure, a, [data-reveal]) {
+      animation: rise-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: auto;
+      animation-range: normal;
+    }
+
+    main > section:first-of-type p {
+      animation-delay: 0.05s;
+    }
+
+    main > section:first-of-type h1 {
+      animation-delay: 0.12s;
+    }
+
+    main > section:first-of-type figure,
+    main > section:first-of-type [data-reveal] {
+      animation-delay: 0.18s;
+    }
+
+    main > section:first-of-type a,
+    main > section:first-of-type li {
+      animation-delay: 0.26s;
+    }
+
+    main :is(li, figure, [data-reveal]) :is(h1, h2, h3, p, li, figure, [data-reveal]) {
+      animation: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a,
+    button,
+    .logo-link,
+    .icon-link,
+    .text-link,
+    .text-link::after {
+      transition: none;
+    }
+
+    .text-link:hover {
+      transform: none;
+    }
+  }
+}

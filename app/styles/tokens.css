@@ -1,0 +1,42 @@
+:root {
+  --background: #fbfcfa;
+  --ink: #17323b;
+  --ink-secondary: #53676e;
+  --ink-soft: #65777b;
+  --ink-muted: #617277;
+  --brand: #087d6b;
+  --brand-deep: #123b3c;
+  --footer: #102f30;
+  --mint: #86d7c3;
+  --check: #76d6bd;
+  --on-dark: #d6e3df;
+  --mint-soft: #d7fff3;
+  --hero: #eff6f2;
+  --line: #dde7e3;
+  --line-soft: #e7eeeb;
+  --whatsapp: #20b66b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-footer: var(--footer);
+  --color-mint: var(--mint);
+  --color-check: var(--check);
+  --color-on-dark: var(--on-dark);
+  --color-mint-soft: var(--mint-soft);
+  --color-hero: var(--hero);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-whatsapp: var(--whatsapp);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-manrope);
+  --radius-button: 9px;
+  --radius-card: 15px;
+  --breakpoint-nav: 901px;
+}

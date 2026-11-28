@@ -1,0 +1,18 @@
+export const WHATSAPP_URL = "https://wa.me/5492236028090";
+
+export const WHATSAPP_INFO_URL = `${WHATSAPP_URL}?text=${encodeURIComponent(
+  "Hola, quisiera recibir información sobre los servicios de medicina laboral para empresas de PPG.",
+)}`;
+
+export const PHONE_URL = "tel:+542234511812";
+export const PHONE_LABEL = "0223 451 1812";
+export const WHATSAPP_LABEL = "+54 9 223 602-8090";
+export const PORTAL_URL = "https://enterprise.ppgascon.com:8001/login";
+export const LINKEDIN_URL = "https://www.linkedin.com/company/10782538/";
+export const PERICIAS_URL = "https://dralejandromarino.com/";
+
+export const navLinks = [
+  { href: "/medicina-laboral", label: "Medicina laboral" },
+  { href: "/urgencia-medica-ambulatoria", label: "Urgencia médica ambulatoria" },
+  { href: "/examenes", label: "Exámenes" },
+] as const;

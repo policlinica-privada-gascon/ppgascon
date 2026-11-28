@@ -1,0 +1,54 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Container } from "@/components/container";
+import { Wordmark } from "@/components/wordmark";
+import {
+  LINKEDIN_URL,
+  PHONE_LABEL,
+  PHONE_URL,
+  WHATSAPP_LABEL,
+  WHATSAPP_URL,
+} from "@/lib/contact";
+
+export function SiteFooter() {
+  return (
+    <footer className="bg-footer text-on-dark">
+      <Container className="pt-7 pb-9 nav:pt-10 nav:pb-9">
+        <Link href="/" aria-label="Policlínica Privada Gascón, inicio" className="logo-link">
+          <span className="nav:hidden">
+            <Wordmark layout="stacked" tone="light" />
+          </span>
+          <span className="hidden nav:inline">
+            <Wordmark layout="inline" tone="light" />
+          </span>
+        </Link>
+        <p className="mt-3 text-xs leading-[1.5] nav:mt-1">
+          Medicina laboral y medicina legal desde 1978.
+        </p>
+        <div className="mt-5 hidden h-px bg-brand-deep nav:block" />
+        <div className="mt-3 flex flex-col gap-3 nav:mt-5 nav:flex-row nav:items-center nav:justify-between">
+          <p className="text-xs leading-[1.5]">
+            Teléfono:{" "}
+            <a href={PHONE_URL}>
+              {PHONE_LABEL}
+            </a>
+            {" · "}
+            WhatsApp:{" "}
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              {WHATSAPP_LABEL}
+            </a>
+          </p>
+          <a
+            href={LINKEDIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn de Policlínica Privada Gascón"
+            className="icon-link inline-flex"
+          >
+            <Image src="/iconos/linkedin.svg" alt="" width={18} height={18} unoptimized />
+          </a>
+        </div>
+      </Container>
+    </footer>
+  );
+}

@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Policlínica Privada Gascón
 
-## Getting Started
+Sitio público de la Policlínica Privada Gascón, en Gascón 1622, Mar del Plata. Presenta la clínica, sus servicios y los datos para comunicarse. El sitio informa y redirige: no hay formulario, no guarda consultas y no promete un resultado médico.
 
-First, run the development server:
+## Páginas
+
+| Ruta | Contenido |
+| --- | --- |
+| `/` | Inicio: presentación, cuatro servicios, programa de abono mensual y cobertura regional |
+| `/medicina-laboral` | Medicina laboral, industrial y comercial |
+| `/urgencia-medica-ambulatoria` | Urgencia médica ambulatoria |
+| `/examenes` | Chequeos médicos personales. En la barra el enlace se llama Exámenes |
+
+La barra tiene esos tres enlaces y un solo botón, **Portal empresas**, que abre el acceso externo en otra pestaña. La tarjeta de pericias médicas abre el sitio del Dr. Marino. No es una página de este proyecto.
+
+## Contacto
+
+- Teléfono: 0223 451 1812
+- WhatsApp: +54 9 223 602-8090
+- LinkedIn de la clínica
+
+«Solicitar información» en el inicio abre WhatsApp con un mensaje inicial. El resto de los botones de contacto abre WhatsApp sin ese texto. El teléfono abre el marcado del dispositivo.
+
+## Identidad
+
+Se conservan el verde `#087D6B`, Manrope para los títulos, Inter para el texto y las fotografías reales de la clínica. El diseño de referencia es el archivo de Figma Branding: inicio y las tres páginas del folleto, en escritorio y en celular.
+
+## Cómo correrlo
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrí [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Otros comandos:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+npm run lint
+```
 
-## Learn More
+## Stack
 
-To learn more about Next.js, take a look at the following resources:
+Next.js 16 (App Router), React 19, TypeScript y Tailwind CSS 4. Las fuentes se cargan con `next/font`. El despliegue previsto es Vercel, con el dominio en Hostinger.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Estructura
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/` — rutas, layout y estilos (`styles/tokens.css`, `styles/components.css`, `styles/motion.css`)
+- `components/` — barra, pie, inicio y la página compartida de cada servicio
+- `lib/contact.ts` — teléfono, WhatsApp, portal y navegación
+- `lib/content.ts` — textos de las páginas
+- `public/fotos/` y `public/iconos/` — fotografías de la clínica e íconos

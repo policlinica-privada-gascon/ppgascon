@@ -35,6 +35,7 @@ describe("etiquetas de prueba", () => {
       serviceDetalle: "service-detalle",
       serviceCierre: "service-cierre",
       serviceSolicitarCierre: "service-solicitar-cierre",
+      notFound: "not-found",
     });
   });
 

@@ -40,6 +40,7 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     agentFeedback: true,
+    globalNotFound: true,
   },
   cacheComponents: true,
   partialPrefetching: true,

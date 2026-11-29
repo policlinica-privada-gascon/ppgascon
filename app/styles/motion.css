@@ -57,6 +57,32 @@
       animation-delay: 0.26s;
     }
 
+    main[data-testid="not-found"] > section h1 {
+      animation: none;
+    }
+
+    main[data-testid="not-found"] > section h1 > span {
+      animation: rise-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: auto;
+      animation-range: normal;
+    }
+
+    main[data-testid="not-found"] > section h1 > span:first-child {
+      animation-delay: 0.05s;
+    }
+
+    main[data-testid="not-found"] > section h1 > span:nth-child(2) {
+      animation-delay: 0.12s;
+    }
+
+    main[data-testid="not-found"] > section p:nth-of-type(1) {
+      animation-delay: 0.18s;
+    }
+
+    main[data-testid="not-found"] > section p:nth-of-type(2) {
+      animation-delay: 0.26s;
+    }
+
     main :is(li, figure, [data-reveal]) :is(h1, h2, h3, p, li, figure, [data-reveal]) {
       animation: none;
     }

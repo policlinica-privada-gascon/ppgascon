@@ -3,8 +3,10 @@ import { ButtonLink } from "@/components/button-link";
 import { CheckList } from "@/components/check-list";
 import { ClinicPhoto } from "@/components/clinic-photo";
 import { Container } from "@/components/container";
+import { JsonLd } from "@/components/json-ld";
 import { WHATSAPP_URL } from "@/lib/contact";
 import type { ServicePageContent } from "@/lib/content";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { testIds } from "@/lib/test-ids";
 
 const detailHeights = {
@@ -14,10 +16,11 @@ const detailHeights = {
 } as const;
 
 export function serviceMetadata(page: ServicePageContent): Metadata {
-  return {
+  return pageMetadata({
     title: page.metadataTitle,
     description: page.description,
-  };
+    path: page.path,
+  });
 }
 
 export function ServicePage({ page }: { page: ServicePageContent }) {
@@ -25,6 +28,13 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
 
   return (
     <>
+      <JsonLd
+        data={webPageJsonLd({
+          title: page.metadataTitle,
+          description: page.description,
+          path: page.path,
+        })}
+      />
       <section data-testid={testIds.serviceHero}>
         <Container className="py-7 min-[1280px]:py-[72px]">
         <div className="grid items-center gap-5 nav:grid-cols-[minmax(0,1fr)_480px] nav:gap-12">

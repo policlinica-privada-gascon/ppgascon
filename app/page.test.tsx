@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import HomePage from "@/app/page";
+import HomePage, { metadata as homeMetadata } from "@/app/page";
 import { WHATSAPP_INFO_URL, WHATSAPP_URL } from "@/lib/contact";
 import { serviceCards } from "@/lib/content";
 import { serviceCardTestId, testIds } from "@/lib/test-ids";
@@ -50,5 +50,28 @@ describe("inicio", () => {
     expect(screen.getByTestId(testIds.homeCoverage)).toHaveTextContent(
       "Mar del Plata y zona de influencia",
     );
+
+    expect(homeMetadata).toMatchObject({
+      title: { absolute: "Policlínica Privada Gascón" },
+      alternates: { canonical: "/" },
+      openGraph: {
+        title: { absolute: "Policlínica Privada Gascón" },
+        url: "/",
+        siteName: "Policlínica Privada Gascón",
+        locale: "es_AR",
+        type: "website",
+      },
+    });
+
+    const data = JSON.parse(
+      document.querySelector('script[type="application/ld+json"]')?.textContent ?? "",
+    );
+    expect(data["@graph"]).toEqual([
+      expect.objectContaining({
+        "@type": "WebPage",
+        url: "https://ppgascon.com",
+        name: "Policlínica Privada Gascón",
+      }),
+    ]);
   });
 });

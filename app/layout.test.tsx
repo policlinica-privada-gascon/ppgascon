@@ -39,4 +39,33 @@ describe("marco del sitio", () => {
     expect(screen.getByTestId(testIds.footer)).toBeInTheDocument();
     expect(screen.getByTestId(testIds.whatsappFloat)).toBeInTheDocument();
   });
+
+  it("describe la clínica y el sitio en JSON-LD", () => {
+    const { container } = render(
+      <RootLayout params={Promise.resolve({})}>
+        <p>contenido de prueba</p>
+      </RootLayout>,
+    );
+
+    const data = JSON.parse(
+      container.querySelector('script[type="application/ld+json"]')?.textContent ?? "",
+    );
+    expect(data["@graph"]).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          "@type": "MedicalClinic",
+          name: "Policlínica Privada Gascón",
+          telephone: "+542234511812",
+          address: expect.objectContaining({
+            streetAddress: "Gascón 1622",
+            addressLocality: "Mar del Plata",
+          }),
+        }),
+        expect.objectContaining({
+          "@type": "WebSite",
+          url: "https://ppgascon.com",
+        }),
+      ]),
+    );
+  });
 });

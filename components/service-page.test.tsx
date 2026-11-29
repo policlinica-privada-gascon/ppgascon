@@ -5,6 +5,7 @@ import UrgenciaPage from "@/app/urgencia-medica-ambulatoria/page";
 import { serviceMetadata } from "@/components/service-page";
 import { WHATSAPP_URL } from "@/lib/contact";
 import { servicePages } from "@/lib/content";
+import { SITE_NAME } from "@/lib/seo";
 import { testIds } from "@/lib/test-ids";
 
 const detailClass = {
@@ -37,6 +38,36 @@ describe("páginas de servicio", () => {
       expect(serviceMetadata(content)).toEqual({
         title: content.metadataTitle,
         description: content.description,
+        alternates: { canonical: content.path },
+        openGraph: {
+          title: { absolute: `${content.metadataTitle} · ${SITE_NAME}` },
+          description: content.description,
+          url: content.path,
+          siteName: SITE_NAME,
+          locale: "es_AR",
+          type: "website",
+          images: [
+            {
+              url: "/opengraph-image",
+              width: 1200,
+              height: 630,
+              alt: "Policlínica Privada Gascón, medicina laboral en Mar del Plata",
+            },
+          ],
+        },
+        twitter: {
+          card: "summary_large_image",
+          title: { absolute: `${content.metadataTitle} · ${SITE_NAME}` },
+          description: content.description,
+          images: [
+            {
+              url: "/opengraph-image",
+              width: 1200,
+              height: 630,
+              alt: "Policlínica Privada Gascón, medicina laboral en Mar del Plata",
+            },
+          ],
+        },
       });
     }
   });
@@ -84,5 +115,19 @@ describe("páginas de servicio", () => {
       }),
     ).toBeInTheDocument();
     expect(screen.getByTestId(testIds.serviceSolicitarCierre)).toHaveAttribute("href", WHATSAPP_URL);
+
+    const data = JSON.parse(
+      document.querySelector('script[type="application/ld+json"]')?.textContent ?? "",
+    );
+    expect(data["@graph"]).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          "@type": "WebPage",
+          url: `https://ppgascon.com${content.path}`,
+          name: `${content.metadataTitle} · ${SITE_NAME}`,
+        }),
+        expect.objectContaining({ "@type": "BreadcrumbList" }),
+      ]),
+    );
   });
 });

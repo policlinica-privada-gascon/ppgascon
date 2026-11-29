@@ -32,6 +32,9 @@ export function ParticleField() {
       return;
     }
 
+    const surface = canvas;
+    const ctx = context;
+
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motion.matches) {
       return;
@@ -71,11 +74,11 @@ export function ParticleField() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      surface.width = Math.floor(width * dpr);
+      surface.height = Math.floor(height * dpr);
+      surface.style.width = `${width}px`;
+      surface.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       spawn();
     }
 
@@ -103,7 +106,7 @@ export function ParticleField() {
     }
 
     function tick(now: number) {
-      context.clearRect(0, 0, width, height);
+      ctx.clearRect(0, 0, width, height);
 
       for (const particle of particles) {
         const time = now * particle.speed + particle.phase;
@@ -127,10 +130,10 @@ export function ParticleField() {
         particle.x += particle.vx + (homeX - particle.x) * 0.02;
         particle.y += particle.vy + (homeY - particle.y) * 0.02;
 
-        context.beginPath();
-        context.fillStyle = `rgba(${particle.tone}, ${particle.alpha})`;
-        context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-        context.fill();
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(${particle.tone}, ${particle.alpha})`;
+        ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+        ctx.fill();
       }
 
       frame = window.requestAnimationFrame(tick);

@@ -5,6 +5,7 @@ import { ClinicPhoto } from "@/components/clinic-photo";
 import { Container } from "@/components/container";
 import { WHATSAPP_URL } from "@/lib/contact";
 import type { ServicePageContent } from "@/lib/content";
+import { testIds } from "@/lib/test-ids";
 
 const detailHeights = {
   341: "nav:h-[341px]",
@@ -24,7 +25,7 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
 
   return (
     <>
-      <section>
+      <section data-testid={testIds.serviceHero}>
         <Container className="py-7 min-[1280px]:py-[72px]">
         <div className="grid items-center gap-5 nav:grid-cols-[minmax(0,1fr)_480px] nav:gap-12">
           <div className="flex flex-col gap-5">
@@ -43,11 +44,16 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
             />
             <p className="text-lg leading-[1.7] text-ink-secondary">{page.lede}</p>
             <div className="flex flex-col items-start gap-4 nav:flex-row nav:items-center">
-              <ButtonLink href={WHATSAPP_URL} external>
+              <ButtonLink
+                href={WHATSAPP_URL}
+                external
+                testId={testIds.serviceSolicitarInformacion}
+              >
                 Solicitar información
               </ButtonLink>
               <a
                 href="#alcance"
+                data-testid={testIds.serviceVerAlcance}
                 className="text-link text-sm leading-[1.4] font-semibold text-ink"
               >
                 Ver el alcance
@@ -65,7 +71,11 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
         </Container>
       </section>
 
-      <section id="alcance" className="scroll-mt-6">
+      <section
+        id="alcance"
+        data-testid={testIds.serviceAlcance}
+        className="scroll-mt-6"
+      >
         <Container className="pt-7 pb-4 min-[1280px]:pt-[72px] min-[1280px]:pb-2">
         <p className="text-xs font-bold tracking-[0.18em] text-brand">ALCANCE</p>
         <ul className="mt-6 grid gap-4 nav:grid-cols-3">
@@ -85,7 +95,7 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
         </Container>
       </section>
 
-      <section>
+      <section data-testid={testIds.serviceDetalle}>
         <Container className="py-6">
         <div className="grid items-start gap-5 nav:grid-cols-[520px_minmax(0,1fr)] nav:gap-12">
           <ClinicPhoto
@@ -109,13 +119,13 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
         </Container>
       </section>
 
-      <section>
+      <section data-testid={testIds.serviceCierre}>
         <Container className="flex flex-col gap-5 py-7 min-[1280px]:flex-row min-[1280px]:items-center min-[1280px]:justify-between min-[1280px]:gap-8 min-[1280px]:py-12">
         <h2 className="max-w-[1097px] font-display text-[32px] leading-[1.15] font-bold tracking-[-0.035em] text-ink nav:text-[40px]">
           {page.closing}
         </h2>
         <div className="shrink-0">
-          <ButtonLink href={WHATSAPP_URL} external>
+          <ButtonLink href={WHATSAPP_URL} external testId={testIds.serviceSolicitarCierre}>
             Solicitar información
           </ButtonLink>
         </div>

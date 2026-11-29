@@ -1,0 +1,72 @@
+import { navLinks } from "@/lib/contact";
+import { serviceCards } from "@/lib/content";
+import { navLinkTestId, serviceCardTestId, testIds } from "@/lib/test-ids";
+
+describe("etiquetas de prueba", () => {
+  it("publica los identificadores estables del sitio", () => {
+    expect(testIds).toEqual({
+      main: "main",
+      header: "site-header",
+      headerLogo: "header-logo",
+      headerNav: "header-nav",
+      headerMenuToggle: "header-menu-toggle",
+      headerMobileNav: "header-mobile-nav",
+      portalDesktop: "nav-portal-empresas",
+      portalMobile: "nav-mobile-portal-empresas",
+      footer: "site-footer",
+      footerLogo: "footer-logo",
+      footerPhone: "footer-phone",
+      footerWhatsapp: "footer-whatsapp",
+      footerLinkedin: "footer-linkedin",
+      whatsappFloat: "whatsapp-float",
+      homeHero: "home-hero",
+      homeSolicitarInformacion: "home-solicitar-informacion",
+      homeConocerServicios: "home-conocer-servicios",
+      homeServices: "home-services",
+      homeProgram: "home-program",
+      homeEvaluarPrograma: "home-evaluar-programa",
+      homeCoverage: "home-coverage",
+      homeContactarnos: "home-contactarnos",
+      homeServicePericias: "home-service-pericias",
+      serviceHero: "service-hero",
+      serviceSolicitarInformacion: "service-solicitar-informacion",
+      serviceVerAlcance: "service-ver-alcance",
+      serviceAlcance: "service-alcance",
+      serviceDetalle: "service-detalle",
+      serviceCierre: "service-cierre",
+      serviceSolicitarCierre: "service-solicitar-cierre",
+    });
+  });
+
+  it("deriva la navegación y las fichas desde la ruta, sin repetir identificadores", () => {
+    expect(navLinks.map((link) => navLinkTestId(link.href, "desktop"))).toEqual([
+      "nav-medicina-laboral",
+      "nav-urgencia-medica-ambulatoria",
+      "nav-examenes",
+    ]);
+    expect(navLinks.map((link) => navLinkTestId(link.href, "mobile"))).toEqual([
+      "nav-mobile-medicina-laboral",
+      "nav-mobile-urgencia-medica-ambulatoria",
+      "nav-mobile-examenes",
+    ]);
+    expect(serviceCards.map((card) => serviceCardTestId(card.href))).toEqual([
+      "home-service-medicina-laboral",
+      "home-service-urgencia-medica-ambulatoria",
+      "home-service-examenes",
+      "home-service-pericias",
+    ]);
+
+    const published = [
+      ...Object.values(testIds),
+      ...navLinks.flatMap((link) => [
+        navLinkTestId(link.href, "desktop"),
+        navLinkTestId(link.href, "mobile"),
+      ]),
+      ...serviceCards
+        .filter((card) => !card.external)
+        .map((card) => serviceCardTestId(card.href)),
+    ];
+
+    expect(new Set(published).size).toBe(published.length);
+  });
+});

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { Container } from "@/components/container";
 import { serviceCards } from "@/lib/content";
+import { serviceCardTestId, testIds } from "@/lib/test-ids";
 
 export function Services() {
   return (
-    <section id="servicios" className="scroll-mt-6">
+    <section id="servicios" data-testid={testIds.homeServices} className="scroll-mt-6">
       <Container className="pt-0 pb-10 nav:pt-6 nav:pb-16">
         <p className="hidden text-xs font-bold tracking-[0.18em] text-brand nav:block">
           SERVICIOS
@@ -31,6 +32,7 @@ export function Services() {
                       href={card.href}
                       target="_blank"
                       rel="noopener noreferrer"
+                      data-testid={serviceCardTestId(card.href)}
                       className="text-link text-sm leading-[1.4] font-bold text-brand"
                     >
                       Más información →
@@ -39,6 +41,7 @@ export function Services() {
                   ) : (
                     <Link
                       href={card.href}
+                      data-testid={serviceCardTestId(card.href)}
                       className="text-link text-sm leading-[1.4] font-bold text-brand"
                     >
                       Más información →

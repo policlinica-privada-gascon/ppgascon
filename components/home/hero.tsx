@@ -3,10 +3,11 @@ import { ClinicPhoto } from "@/components/clinic-photo";
 import { Container } from "@/components/container";
 import { WHATSAPP_INFO_URL } from "@/lib/contact";
 import { trustSignals } from "@/lib/content";
+import { testIds } from "@/lib/test-ids";
 
 export function Hero() {
   return (
-    <section>
+    <section data-testid={testIds.homeHero}>
       <Container className="py-7 min-[1280px]:py-[72px]">
         <div className="grid items-center gap-5 nav:grid-cols-[minmax(0,1fr)_480px] nav:gap-12">
           <div className="flex flex-col gap-5">
@@ -33,11 +34,16 @@ export function Hero() {
               cercana y respaldada por más de 40 años de experiencia.
             </p>
             <div className="flex flex-col items-start gap-4 nav:flex-row nav:items-center">
-              <ButtonLink href={WHATSAPP_INFO_URL} external>
+              <ButtonLink
+                href={WHATSAPP_INFO_URL}
+                external
+                testId={testIds.homeSolicitarInformacion}
+              >
                 Solicitar información
               </ButtonLink>
               <a
                 href="#servicios"
+                data-testid={testIds.homeConocerServicios}
                 className="text-link text-sm leading-[1.4] font-semibold text-ink"
               >
                 Conocer los servicios

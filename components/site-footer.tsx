@@ -9,12 +9,18 @@ import {
   WHATSAPP_LABEL,
   WHATSAPP_URL,
 } from "@/lib/contact";
+import { testIds } from "@/lib/test-ids";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-footer text-on-dark">
+    <footer className="bg-footer text-on-dark" data-testid={testIds.footer}>
       <Container className="pt-7 pb-9 nav:pt-10 nav:pb-9">
-        <Link href="/" aria-label="Policlínica Privada Gascón, inicio" className="logo-link">
+        <Link
+          href="/"
+          aria-label="Policlínica Privada Gascón, inicio"
+          className="logo-link"
+          data-testid={testIds.footerLogo}
+        >
           <span className="nav:hidden">
             <Wordmark layout="stacked" tone="light" />
           </span>
@@ -29,12 +35,17 @@ export function SiteFooter() {
         <div className="mt-3 flex flex-col gap-3 nav:mt-5 nav:flex-row nav:items-center nav:justify-between">
           <p className="text-xs leading-[1.5]">
             Teléfono:{" "}
-            <a href={PHONE_URL}>
+            <a href={PHONE_URL} data-testid={testIds.footerPhone}>
               {PHONE_LABEL}
             </a>
             {" · "}
             WhatsApp:{" "}
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid={testIds.footerWhatsapp}
+            >
               {WHATSAPP_LABEL}
             </a>
           </p>
@@ -44,6 +55,7 @@ export function SiteFooter() {
             rel="noopener noreferrer"
             aria-label="LinkedIn de Policlínica Privada Gascón"
             className="icon-link inline-flex"
+            data-testid={testIds.footerLinkedin}
           >
             <Image src="/iconos/linkedin.svg" alt="" width={18} height={18} unoptimized />
           </a>

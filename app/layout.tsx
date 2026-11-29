@@ -4,6 +4,7 @@ import { ParticleField } from "@/components/particle-field";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { WhatsappButton } from "@/components/whatsapp-button";
+import { testIds } from "@/lib/test-ids";
 import "./globals.css";
 
 const inter = Inter({
@@ -42,7 +43,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ParticleField />
         <div className="relative z-10 flex min-h-full flex-1 flex-col">
           <SiteHeader />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1" data-testid={testIds.main}>
+            {children}
+          </main>
           <SiteFooter />
         </div>
         <WhatsappButton />

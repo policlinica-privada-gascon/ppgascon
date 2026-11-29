@@ -1,0 +1,56 @@
+import { PERICIAS_URL } from "@/lib/contact";
+
+/**
+ * `data-testid` values for the separate Playwright project.
+ * Desktop nav links use `nav-{slug}` and the mobile menu uses `nav-mobile-{slug}`
+ * (the desktop bar is hidden below 901px). Service cards use `home-service-{slug}`.
+ */
+export const testIds = {
+  main: "main",
+  header: "site-header",
+  headerLogo: "header-logo",
+  headerNav: "header-nav",
+  headerMenuToggle: "header-menu-toggle",
+  headerMobileNav: "header-mobile-nav",
+  portalDesktop: "nav-portal-empresas",
+  portalMobile: "nav-mobile-portal-empresas",
+  footer: "site-footer",
+  footerLogo: "footer-logo",
+  footerPhone: "footer-phone",
+  footerWhatsapp: "footer-whatsapp",
+  footerLinkedin: "footer-linkedin",
+  whatsappFloat: "whatsapp-float",
+  homeHero: "home-hero",
+  homeSolicitarInformacion: "home-solicitar-informacion",
+  homeConocerServicios: "home-conocer-servicios",
+  homeServices: "home-services",
+  homeProgram: "home-program",
+  homeEvaluarPrograma: "home-evaluar-programa",
+  homeCoverage: "home-coverage",
+  homeContactarnos: "home-contactarnos",
+  homeServicePericias: "home-service-pericias",
+  serviceHero: "service-hero",
+  serviceSolicitarInformacion: "service-solicitar-informacion",
+  serviceVerAlcance: "service-ver-alcance",
+  serviceAlcance: "service-alcance",
+  serviceDetalle: "service-detalle",
+  serviceCierre: "service-cierre",
+  serviceSolicitarCierre: "service-solicitar-cierre",
+} as const;
+
+export function navLinkTestId(href: string, viewport: "desktop" | "mobile") {
+  const slug = href.replace(/^\//, "");
+  return viewport === "desktop" ? `nav-${slug}` : `nav-mobile-${slug}`;
+}
+
+export function portalTestId(viewport: "desktop" | "mobile") {
+  return viewport === "desktop" ? testIds.portalDesktop : testIds.portalMobile;
+}
+
+export function serviceCardTestId(href: string) {
+  if (href === PERICIAS_URL) {
+    return testIds.homeServicePericias;
+  }
+
+  return `home-service-${href.replace(/^\//, "")}`;
+}

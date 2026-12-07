@@ -1,11 +1,23 @@
 import type { Metadata } from "next";
-import { LINKEDIN_URL, PHONE_URL } from "@/lib/contact";
+import {
+  ADDRESS,
+  EMAIL,
+  LINKEDIN_URL,
+  PERICIAS_URL,
+  PHONE_URL,
+  WHATSAPP_URL,
+} from "@/lib/contact";
 import { servicePages } from "@/lib/content";
 
-export const SITE_URL = "https://ppgascon.com";
+export const SITE_HOST = "ppgascon.com";
+export const SITE_URL = `https://${SITE_HOST}`;
 export const SITE_NAME = "Policlínica Privada Gascón";
+export const SITE_SHORT_NAME = "PPG";
 export const SITE_DESCRIPTION =
   "Medicina laboral y asesoría médico-legal para empresas en Mar del Plata. Desde 1978.";
+export const HOME_TITLE = `${SITE_NAME} | Medicina laboral en Mar del Plata`;
+export const HOME_DESCRIPTION =
+  "Medicina laboral, exámenes preocupacionales, control de ausentismo, urgencia médica ambulatoria y chequeos en Mar del Plata. Asesoría médico-legal para empresas desde 1978.";
 
 const CLINIC_ID = `${SITE_URL}/#clinic`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -63,16 +75,18 @@ export function webPageJsonLd({
   description,
   path,
   absolute = false,
+  type = "WebPage",
 }: {
   title: string;
   description: string;
   path: string;
   absolute?: boolean;
+  type?: "WebPage" | "ContactPage";
 }) {
   const url = absoluteUrl(path);
   const name = absolute ? title : `${title} · ${SITE_NAME}`;
   const page: Record<string, unknown> = {
-    "@type": "WebPage",
+    "@type": type,
     "@id": `${url}#webpage`,
     url,
     name,
@@ -112,6 +126,14 @@ export function webPageJsonLd({
   };
 }
 
+const telephone = PHONE_URL.replace(/^tel:/, "");
+
+const areaServed = [
+  { "@type": "City", name: "Mar del Plata" },
+  { "@type": "AdministrativeArea", name: "Partido de General Pueyrredon" },
+  { "@type": "State", name: "Provincia de Buenos Aires" },
+];
+
 export const clinicJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -119,42 +141,83 @@ export const clinicJsonLd = {
       "@type": "MedicalClinic",
       "@id": CLINIC_ID,
       name: SITE_NAME,
+      alternateName: SITE_SHORT_NAME,
       url: SITE_URL,
       description: SITE_DESCRIPTION,
       image: `${SITE_URL}/fotos/detalle-laboral.jpg`,
-      telephone: PHONE_URL.replace(/^tel:/, ""),
+      logo: `${SITE_URL}/icon.png`,
+      telephone,
+      email: EMAIL,
       foundingDate: "1978",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Gascón 1622",
-        addressLocality: "Mar del Plata",
-        addressRegion: "Buenos Aires",
-        postalCode: "7600",
-        addressCountry: "AR",
+        streetAddress: ADDRESS.street,
+        addressLocality: ADDRESS.city,
+        addressRegion: ADDRESS.region,
+        postalCode: ADDRESS.postalCode,
+        addressCountry: ADDRESS.country,
       },
-      areaServed: "Mar del Plata y zona de influencia",
+      hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+        `${SITE_NAME}, ${ADDRESS.street}, ${ADDRESS.city}`,
+      )}`,
+      areaServed,
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          contactType: "customer service",
+          telephone,
+          email: EMAIL,
+          areaServed: "AR",
+          availableLanguage: "es",
+        },
+        {
+          "@type": "ContactPoint",
+          contactType: "WhatsApp",
+          url: WHATSAPP_URL,
+          availableLanguage: "es",
+        },
+      ],
       knowsAbout: [
         "Medicina laboral",
         "Medicina legal",
+        "Exámenes preocupacionales",
+        "Control de ausentismo",
+        "Accidentes de trabajo y ART",
         "Urgencia médica ambulatoria",
         "Chequeos médicos",
+        "Pericias médicas",
       ],
       sameAs: [LINKEDIN_URL],
-      makesOffer: Object.values(servicePages).map((page) => ({
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: page.title,
-          description: page.description,
-          url: absoluteUrl(page.path),
+      makesOffer: [
+        ...Object.values(servicePages).map((page) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: page.title,
+            description: page.description,
+            url: absoluteUrl(page.path),
+            provider: { "@id": CLINIC_ID },
+            areaServed,
+          },
+        })),
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Pericias médicas",
+            description:
+              "Evaluaciones médico-legales, determinación de incapacidades e informes para empresas, estudios jurídicos y particulares.",
+            url: PERICIAS_URL,
+          },
         },
-      })),
+      ],
     },
     {
       "@type": "WebSite",
       "@id": WEBSITE_ID,
       url: SITE_URL,
       name: SITE_NAME,
+      alternateName: SITE_SHORT_NAME,
       description: SITE_DESCRIPTION,
       inLanguage: "es-AR",
       publisher: { "@id": CLINIC_ID },
@@ -170,6 +233,18 @@ export const rootMetadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
+  category: "health",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     title: {
       default: SITE_NAME,
@@ -192,8 +267,15 @@ export const rootMetadata: Metadata = {
 };
 
 export const homeSeo = {
-  title: SITE_NAME,
-  description: SITE_DESCRIPTION,
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
   path: "/",
   absolute: true,
+} as const;
+
+export const contactSeo = {
+  title: "Contacto",
+  description:
+    "Escriba a la Policlínica Privada Gascón: formulario de consulta, teléfono, WhatsApp y correo. Gascón 1622, Mar del Plata.",
+  path: "/contacto",
 } as const;

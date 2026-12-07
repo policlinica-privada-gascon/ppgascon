@@ -45,17 +45,17 @@ describe("inicio", () => {
     );
 
     const contact = screen.getByTestId(testIds.homeContactarnos);
-    expect(contact).toHaveAttribute("href", WHATSAPP_URL);
-    expect(contact).toHaveAttribute("target", "_blank");
+    expect(contact).toHaveAttribute("href", "/contacto");
+    expect(contact).not.toHaveAttribute("target");
     expect(screen.getByTestId(testIds.homeCoverage)).toHaveTextContent(
       "Mar del Plata y zona de influencia",
     );
 
     expect(homeMetadata).toMatchObject({
-      title: { absolute: "Policlínica Privada Gascón" },
+      title: { absolute: "Policlínica Privada Gascón | Medicina laboral en Mar del Plata" },
       alternates: { canonical: "/" },
       openGraph: {
-        title: { absolute: "Policlínica Privada Gascón" },
+        title: { absolute: "Policlínica Privada Gascón | Medicina laboral en Mar del Plata" },
         url: "/",
         siteName: "Policlínica Privada Gascón",
         locale: "es_AR",
@@ -70,7 +70,7 @@ describe("inicio", () => {
       expect.objectContaining({
         "@type": "WebPage",
         url: "https://ppgascon.com",
-        name: "Policlínica Privada Gascón",
+        name: "Policlínica Privada Gascón | Medicina laboral en Mar del Plata",
       }),
     ]);
   });

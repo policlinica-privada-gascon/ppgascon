@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Wordmark } from "@/components/wordmark";
-import { SITE_NAME, SOCIAL_IMAGE } from "@/lib/seo";
+import { SITE_NAME, SITE_URL, SOCIAL_IMAGE } from "@/lib/seo";
 import { testIds } from "@/lib/test-ids";
 
 export const notFoundTitle = "Página no encontrada";
@@ -10,6 +10,9 @@ export const notFoundDescription =
 const socialTitle = `${notFoundTitle} · ${SITE_NAME}`;
 
 export const notFoundMetadata: Metadata = {
+  // global-not-found no hereda el layout: repite la base para las URLs absolutas.
+  metadataBase: new URL(SITE_URL),
+  robots: { index: false, follow: true },
   title: { absolute: socialTitle },
   description: notFoundDescription,
   openGraph: {

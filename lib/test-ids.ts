@@ -37,6 +37,15 @@ export const testIds = {
   serviceCierre: "service-cierre",
   serviceSolicitarCierre: "service-solicitar-cierre",
   notFound: "not-found",
+  contactHero: "contact-hero",
+  contactForm: "contact-form",
+  contactSubmit: "contact-submit",
+  contactStatus: "contact-status",
+  contactDetails: "contact-details",
+  contactPhone: "contact-phone",
+  contactWhatsapp: "contact-whatsapp",
+  contactEmail: "contact-email-link",
+  footerEmail: "footer-email",
 } as const;
 
 export function navLinkTestId(href: string, viewport: "desktop" | "mobile") {

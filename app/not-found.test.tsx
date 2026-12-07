@@ -34,5 +34,7 @@ describe("página no encontrada", () => {
       absolute: `Página no encontrada · ${SITE_NAME}`,
     });
     expect(notFoundMetadata.description).toBe(notFoundDescription);
+    expect(notFoundMetadata.robots).toEqual({ index: false, follow: true });
+    expect(notFoundMetadata.metadataBase?.toString()).toBe("https://ppgascon.com/");
   });
 });

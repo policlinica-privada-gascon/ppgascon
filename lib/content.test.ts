@@ -13,7 +13,12 @@ describe("contenido", () => {
       .map((page) => page.path)
       .sort();
 
-    expect(navLinks.map((link) => link.href).sort()).toEqual(paths);
+    expect(
+      navLinks
+        .map((link) => link.href)
+        .filter((href) => href !== "/contacto")
+        .sort(),
+    ).toEqual(paths);
     expect(
       serviceCards
         .filter((card) => !card.external)

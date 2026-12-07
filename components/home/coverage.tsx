@@ -1,6 +1,5 @@
 import { ButtonLink } from "@/components/button-link";
 import { Container } from "@/components/container";
-import { WHATSAPP_URL } from "@/lib/contact";
 import { testIds } from "@/lib/test-ids";
 
 export function Coverage() {
@@ -19,7 +18,7 @@ export function Coverage() {
             necesidades de cada empresa.
           </p>
           <div className="mt-4">
-            <ButtonLink href={WHATSAPP_URL} external testId={testIds.homeContactarnos}>
+            <ButtonLink href="/contacto" testId={testIds.homeContactarnos}>
               Contactarnos
             </ButtonLink>
           </div>

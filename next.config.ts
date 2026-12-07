@@ -18,13 +18,15 @@ const contentSecurityPolicy = [
 ].join("; ");
 
 const securityHeaders = [
+  // HTTPS por un año. Sin subdominios: el correo y el portal viven en otros.
+  { key: "Strict-Transport-Security", value: "max-age=31536000" },
   { key: "Content-Security-Policy", value: contentSecurityPolicy },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "DENY" },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
+    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
   },
 ];
 
@@ -37,6 +39,21 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
     ];
+  },
+  redirects() {
+    return [
+      // Una sola dirección: `www` lleva a la misma ruta sin `www`.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.ppgascon.com" }],
+        destination: "https://ppgascon.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
+  // El correo de contacto adjunta el isotipo, que se lee del disco en el servidor.
+  outputFileTracingIncludes: {
+    "/contacto": ["./app/icon.png"],
   },
   experimental: {
     agentFeedback: true,

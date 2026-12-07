@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Container } from "@/components/container";
 import { Wordmark } from "@/components/wordmark";
 import {
+  EMAIL,
+  EMAIL_URL,
   LINKEDIN_URL,
   PHONE_LABEL,
   PHONE_URL,
@@ -47,6 +49,11 @@ export function SiteFooter() {
               data-testid={testIds.footerWhatsapp}
             >
               {WHATSAPP_LABEL}
+            </a>
+            {" · "}
+            Correo:{" "}
+            <a href={EMAIL_URL} data-testid={testIds.footerEmail}>
+              {EMAIL}
             </a>
           </p>
           <a

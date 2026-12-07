@@ -1,4 +1,7 @@
 import {
+  ADDRESS,
+  EMAIL,
+  EMAIL_URL,
   LINKEDIN_URL,
   PERICIAS_URL,
   PHONE_LABEL,
@@ -28,11 +31,24 @@ describe("contacto", () => {
     expect(url.searchParams.get("text")).toEqual(expect.stringContaining("medicina laboral"));
   });
 
-  it("lista las tres secciones públicas", () => {
+  it("lista las tres secciones de servicio y el contacto", () => {
     expect(navLinks).toEqual([
       { href: "/medicina-laboral", label: "Medicina laboral" },
       { href: "/urgencia-medica-ambulatoria", label: "Urgencia médica ambulatoria" },
       { href: "/examenes", label: "Exámenes" },
+      { href: "/contacto", label: "Contacto" },
     ]);
+  });
+
+  it("publica el correo y la dirección de la clínica", () => {
+    expect(EMAIL).toBe("info@ppgascon.com");
+    expect(EMAIL_URL).toBe("mailto:info@ppgascon.com");
+    expect(ADDRESS).toEqual({
+      street: "Gascón 1622",
+      city: "Mar del Plata",
+      region: "Buenos Aires",
+      postalCode: "B7600FMH",
+      country: "AR",
+    });
   });
 });

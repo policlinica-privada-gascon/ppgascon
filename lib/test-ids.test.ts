@@ -36,6 +36,15 @@ describe("etiquetas de prueba", () => {
       serviceCierre: "service-cierre",
       serviceSolicitarCierre: "service-solicitar-cierre",
       notFound: "not-found",
+      contactHero: "contact-hero",
+      contactForm: "contact-form",
+      contactSubmit: "contact-submit",
+      contactStatus: "contact-status",
+      contactDetails: "contact-details",
+      contactPhone: "contact-phone",
+      contactWhatsapp: "contact-whatsapp",
+      contactEmail: "contact-email-link",
+      footerEmail: "footer-email",
     });
   });
 
@@ -44,11 +53,13 @@ describe("etiquetas de prueba", () => {
       "nav-medicina-laboral",
       "nav-urgencia-medica-ambulatoria",
       "nav-examenes",
+      "nav-contacto",
     ]);
     expect(navLinks.map((link) => navLinkTestId(link.href, "mobile"))).toEqual([
       "nav-mobile-medicina-laboral",
       "nav-mobile-urgencia-medica-ambulatoria",
       "nav-mobile-examenes",
+      "nav-mobile-contacto",
     ]);
     expect(serviceCards.map((card) => serviceCardTestId(card.href))).toEqual([
       "home-service-medicina-laboral",

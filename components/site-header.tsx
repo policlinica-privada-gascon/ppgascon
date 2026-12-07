@@ -32,17 +32,18 @@ export function SiteHeader() {
 
   return (
     <header className="border-b border-line-soft bg-white" data-testid={testIds.header}>
-      <Container className="flex items-center justify-between py-3.5 min-[1280px]:py-[18px]">
+      <Container className="flex items-center justify-between gap-6 py-3.5 min-[1280px]:py-[18px]">
         <Link
           href="/"
           aria-label="Policlínica Privada Gascón, inicio"
-          className="logo-link"
+          className="logo-link shrink-0"
           data-testid={testIds.headerLogo}
         >
-          <span className="nav:hidden">
+          {/* Hasta 1100px la barra comparte el ancho con cuatro enlaces y el portal. */}
+          <span className="min-[1100px]:hidden">
             <Wordmark layout="stacked" />
           </span>
-          <span className="hidden nav:inline">
+          <span className="hidden min-[1100px]:inline">
             <Wordmark layout="inline" />
           </span>
         </Link>
@@ -60,7 +61,7 @@ export function SiteHeader() {
                 href={link.href}
                 aria-current={current ? "page" : undefined}
                 data-testid={navLinkTestId(link.href, "desktop")}
-                className={`nav-link text-link px-0 py-3 text-sm leading-[1.4] font-semibold ${
+                className={`nav-link text-link px-0 py-3 text-sm leading-[1.4] font-semibold whitespace-nowrap ${
                   current ? "text-brand" : "text-ink"
                 }`}
               >
@@ -68,9 +69,11 @@ export function SiteHeader() {
               </Link>
             );
           })}
-          <ButtonLink href={PORTAL_URL} external testId={portalTestId("desktop")}>
-            Portal empresas
-          </ButtonLink>
+          <span className="shrink-0 whitespace-nowrap">
+            <ButtonLink href={PORTAL_URL} external testId={portalTestId("desktop")}>
+              Portal empresas
+            </ButtonLink>
+          </span>
         </nav>
 
         <button

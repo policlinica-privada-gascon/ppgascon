@@ -84,7 +84,7 @@ export const servicePages: Record<string, ServicePageContent> = {
     path: "/medicina-laboral",
     metadataTitle: "Medicina laboral, industrial y comercial",
     description:
-      "Exámenes, ausentismo, ART y medicina legal para empresas. El programa complementa la cobertura de la ART y no la reemplaza.",
+      "Exámenes preocupacionales y periódicos, control de ausentismo, ART y medicina legal para empresas en Mar del Plata. El programa complementa la cobertura de la ART y no la reemplaza.",
     eyebrow: "MEDICINA LABORAL",
     title: "Medicina laboral, industrial y comercial",
     lede: "Accidentes de trabajo, exámenes, control de ausentismo y medicina legal para la empresa.",
@@ -141,7 +141,7 @@ export const servicePages: Record<string, ServicePageContent> = {
     path: "/urgencia-medica-ambulatoria",
     metadataTitle: "Urgencia médica ambulatoria",
     description:
-      "Consultas y prácticas de urgencia ambulatoria, sin internación, en Mar del Plata.",
+      "Consultas y prácticas de urgencia médica ambulatoria, sin internación, en Mar del Plata: clínica, traumatología, radiología y laboratorio.",
     eyebrow: "URGENCIA",
     title: "Urgencia médica ambulatoria",
     lede: "Consultas y prácticas de urgencia ambulatoria, sin internación.",
@@ -199,7 +199,7 @@ export const servicePages: Record<string, ServicePageContent> = {
     path: "/examenes",
     metadataTitle: "Chequeos médicos personales",
     description:
-      "Chequeos para ejecutivos, personal de empresas, particulares, deportistas, adultos, jóvenes y adultos mayores.",
+      "Chequeos médicos en Mar del Plata para ejecutivos, personal de empresas, particulares, deportistas, adultos, jóvenes y adultos mayores.",
     eyebrow: "CHEQUEOS",
     title: "Chequeos médicos personales",
     lede: "Para ejecutivos, personal de empresas, particulares y deportistas.",

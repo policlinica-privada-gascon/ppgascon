@@ -7,6 +7,15 @@ export const WHATSAPP_INFO_URL = `${WHATSAPP_URL}?text=${encodeURIComponent(
 export const PHONE_URL = "tel:+542234511812";
 export const PHONE_LABEL = "0223 451 1812";
 export const WHATSAPP_LABEL = "+54 9 223 602-8090";
+export const EMAIL = "info@ppgascon.com";
+export const EMAIL_URL = `mailto:${EMAIL}`;
+export const ADDRESS = {
+  street: "Gascón 1622",
+  city: "Mar del Plata",
+  region: "Buenos Aires",
+  postalCode: "B7600FMH",
+  country: "AR",
+} as const;
 export const PORTAL_URL = "https://enterprise.ppgascon.com:8001/login";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/10782538/";
 export const PERICIAS_URL = "https://dralejandromarino.com/";
@@ -15,4 +24,5 @@ export const navLinks = [
   { href: "/medicina-laboral", label: "Medicina laboral" },
   { href: "/urgencia-medica-ambulatoria", label: "Urgencia médica ambulatoria" },
   { href: "/examenes", label: "Exámenes" },
+  { href: "/contacto", label: "Contacto" },
 ] as const;

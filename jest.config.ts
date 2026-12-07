@@ -16,6 +16,7 @@ const config: Config = {
     "^@/(.*)$": "<rootDir>/$1",
     "^next/link$": "<rootDir>/test/mocks/next-link.tsx",
     "^next/image$": "<rootDir>/test/mocks/next-image.tsx",
+    "^server-only$": "<rootDir>/test/mocks/server-only.ts",
   },
 };
 

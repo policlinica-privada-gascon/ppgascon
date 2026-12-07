@@ -1,5 +1,3 @@
-import type { NextConfig } from "next";
-
 const isDev = process.env.NODE_ENV === "development";
 
 const contentSecurityPolicy = [
@@ -30,7 +28,13 @@ const securityHeaders = [
   },
 ];
 
-const nextConfig: NextConfig = {
+/**
+ * JavaScript y no TypeScript: en Hostinger no hay SWC nativo (glibc antigua)
+ * y Next no puede transpilar un `next.config.ts` con la versión WASM.
+ *
+ * @type {import("next").NextConfig}
+ */
+const nextConfig = {
   poweredByHeader: false,
   headers() {
     return [
@@ -61,14 +65,6 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
 export default nextConfig;

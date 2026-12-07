@@ -1,6 +1,6 @@
 # Policlínica Privada Gascón
 
-Sitio público de la Policlínica Privada Gascón, en Gascón 1622, Mar del Plata. Presenta la clínica, sus servicios y los datos para comunicarse. El sitio informa y redirige: no hay formulario, no guarda consultas y no promete un resultado médico.
+Sitio público de la Policlínica Privada Gascón, en Gascón 1622, Mar del Plata. Presenta la clínica, sus servicios y los datos para comunicarse. El formulario de contacto envía la consulta por correo y no la guarda. El sitio no promete un resultado médico.
 
 ## Páginas
 
@@ -44,7 +44,19 @@ npm run lint
 
 ## Stack
 
-Next.js 16 (App Router), React 19, TypeScript y Tailwind CSS 4. Las fuentes se cargan con `next/font`. El despliegue previsto es Vercel, con el dominio en Hostinger.
+Next.js 16 (App Router), React 19, TypeScript y Tailwind CSS 4. Las fuentes se cargan con `next/font`. El sitio se despliega en Hostinger (Node.js), con el dominio `ppgascon.com`.
+
+### Despliegue en Hostinger
+
+Los servidores de Hostinger tienen una glibc anterior a la 2.29, así que el SWC nativo de Next (`@next/swc-linux-x64-gnu`) no carga y Next usa la versión WebAssembly. Por eso:
+
+- `next.config.mjs` es JavaScript: con SWC WASM, Next no puede transpilar un `next.config.ts`.
+- `npm run build` usa `next build --webpack`: Turbopack exige SWC nativo.
+- Tailwind se procesa con PostCSS (`postcss.config.mjs`), que funciona con Webpack y con Turbopack. `next dev` sigue usando Turbopack.
+
+Para reproducir el entorno de Hostinger en local: `NEXT_TEST_WASM=1 npm run build`.
+
+Variables de entorno del formulario: ver `.env.example`.
 
 ## Estructura
 

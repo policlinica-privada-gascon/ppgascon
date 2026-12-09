@@ -180,7 +180,7 @@ export const servicePages: Record<string, ServicePageContent> = {
         "Radiología de urgencia.",
       ],
       right: [
-        "Kinesiología y masoterapia.",
+        "Kinesiología.",
         "Terapia ocupacional.",
         "Psicología.",
         "Enfermería.",

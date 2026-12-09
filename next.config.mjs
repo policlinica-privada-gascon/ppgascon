@@ -53,6 +53,21 @@ const nextConfig = {
         destination: "https://ppgascon.com/:path*",
         permanent: true,
       },
+      // URLs del sitio anterior (HTML estático), para no perder lo que Google
+      // ya tiene indexado. Las tres páginas viejas tratan temas que hoy cubre
+      // medicina laboral: control de ausentismo, preocupacionales y medicina legal.
+      { source: "/index.html", destination: "/", permanent: true },
+      { source: "/medicina-laboral.html", destination: "/medicina-laboral", permanent: true },
+      {
+        source: "/examenes-preocupacionales.html",
+        destination: "/medicina-laboral",
+        permanent: true,
+      },
+      {
+        source: "/asesoria-medico-legal.html",
+        destination: "/medicina-laboral",
+        permanent: true,
+      },
     ];
   },
   // El correo de contacto adjunta el isotipo, que se lee del disco en el servidor.

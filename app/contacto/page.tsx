@@ -6,6 +6,7 @@ import {
   ADDRESS,
   EMAIL,
   EMAIL_URL,
+  OPENING_HOURS,
   PHONE_2_LABEL,
   PHONE_2_URL,
   PHONE_LABEL,
@@ -85,6 +86,12 @@ export default function ContactoPage() {
                     <a href={EMAIL_URL} data-testid={testIds.contactEmail}>
                       {EMAIL}
                     </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-ink-muted">Horario</dt>
+                  <dd className="mt-1 font-semibold text-ink" data-testid={testIds.contactHours}>
+                    {OPENING_HOURS.label}
                   </dd>
                 </div>
                 <div>

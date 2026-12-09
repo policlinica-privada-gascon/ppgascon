@@ -64,6 +64,11 @@ describe("seo", () => {
       email: EMAIL,
       logo: `${SITE_URL}/icon.png`,
       sameAs: [LINKEDIN_URL],
+      openingHoursSpecification: {
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "08:30",
+        closes: "14:00",
+      },
     });
   });
 
@@ -91,6 +96,7 @@ describe("seo", () => {
     expect(text).toContain(EMAIL);
     expect(text).toContain(PHONE_LABEL);
     expect(text).toContain(PHONE_2_LABEL);
+    expect(text).toContain("Lunes a viernes de 8:30 a 14 h");
     expect(text).toContain(`${SITE_URL}/contacto`);
     expect(text.endsWith("\n")).toBe(true);
   });

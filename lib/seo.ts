@@ -3,6 +3,7 @@ import {
   ADDRESS,
   EMAIL,
   LINKEDIN_URL,
+  OPENING_HOURS,
   PERICIAS_URL,
   PHONE_2_URL,
   PHONE_URL,
@@ -161,6 +162,12 @@ export const clinicJsonLd = {
       hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
         `${SITE_NAME}, ${ADDRESS.street}, ${ADDRESS.city}`,
       )}`,
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: OPENING_HOURS.days,
+        opens: OPENING_HOURS.opens,
+        closes: OPENING_HOURS.closes,
+      },
       areaServed,
       contactPoint: [
         {
@@ -216,6 +223,8 @@ export const clinicJsonLd = {
             description:
               "Evaluaciones médico-legales, determinación de incapacidades e informes para empresas, estudios jurídicos y particulares.",
             url: PERICIAS_URL,
+            // Mismo identificador que declara dralejandromarino.com para el médico.
+            provider: { "@id": `${PERICIAS_URL.replace(/\/$/, "")}/#medico` },
           },
         },
       ],

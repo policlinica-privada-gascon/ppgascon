@@ -26,12 +26,12 @@ export function Hero() {
                 className="h-[220px] w-full"
               />
               <figcaption className="text-xs leading-[1.5] text-ink-muted">
-                +40 años acompañando a empresas
+                +49 años acompañando a empresas
               </figcaption>
             </figure>
             <p className="text-lg leading-[1.7] text-ink-secondary">
               Acompañamos a Recursos Humanos y Dirección con una gestión organizada,
-              cercana y respaldada por más de 40 años de experiencia.
+              cercana y respaldada por más de 49 años de experiencia.
             </p>
             <div className="flex flex-col items-start gap-4 nav:flex-row nav:items-center">
               <ButtonLink
@@ -69,7 +69,7 @@ export function Hero() {
               className="h-[520px] w-[480px]"
             />
             <figcaption className="text-xs leading-[1.5] text-ink-muted">
-              +40 años acompañando a empresas
+              +49 años acompañando a empresas
             </figcaption>
           </figure>
         </div>

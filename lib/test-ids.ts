@@ -20,6 +20,7 @@ export const testIds = {
   footerPhone2: "footer-phone-2",
   footerWhatsapp: "footer-whatsapp",
   footerLinkedin: "footer-linkedin",
+  footerCredit: "footer-credit",
   whatsappFloat: "whatsapp-float",
   homeHero: "home-hero",
   homeSolicitarInformacion: "home-solicitar-informacion",
@@ -48,6 +49,8 @@ export const testIds = {
   contactWhatsapp: "contact-whatsapp",
   contactEmail: "contact-email-link",
   footerEmail: "footer-email",
+  footerHours: "footer-hours",
+  contactHours: "contact-hours",
 } as const;
 
 export function navLinkTestId(href: string, viewport: "desktop" | "mobile") {

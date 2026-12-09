@@ -10,6 +10,13 @@ export const PHONE_2_URL = "tel:+542234519951";
 export const PHONE_2_LABEL = "0223 451 9951";
 export const WHATSAPP_LABEL = "+54 9 223 602-8090";
 export const EMAIL = "info@ppgascon.com";
+/** Horario de atención. `label` se muestra; el resto arma los datos estructurados. */
+export const OPENING_HOURS = {
+  label: "Lunes a viernes de 8:30 a 14 h",
+  days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+  opens: "08:30",
+  closes: "14:00",
+} as const;
 export const EMAIL_URL = `mailto:${EMAIL}`;
 export const ADDRESS = {
   street: "Gascón 1622",

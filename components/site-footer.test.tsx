@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { SiteFooter } from "@/components/site-footer";
 import {
   LINKEDIN_URL,
@@ -35,5 +35,11 @@ describe("SiteFooter", () => {
     expect(linkedin).toHaveAttribute("href", LINKEDIN_URL);
     expect(linkedin).toHaveAttribute("target", "_blank");
     expect(linkedin).toHaveAttribute("aria-label", "LinkedIn de Policlínica Privada Gascón");
+
+    const credit = within(screen.getByTestId(testIds.footerCredit)).getByRole("link", {
+      name: "ArcGabriel",
+    });
+    expect(credit).toHaveAttribute("href", "https://arcgabriel.com");
+    expect(credit).toHaveAttribute("target", "_blank");
   });
 });

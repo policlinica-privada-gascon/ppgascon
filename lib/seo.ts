@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import {
   ADDRESS,
   EMAIL,
+  GOOGLE_MAPS_URL,
   LINKEDIN_URL,
   OPENING_HOURS,
   PERICIAS_URL,
@@ -159,9 +160,7 @@ export const clinicJsonLd = {
         postalCode: ADDRESS.postalCode,
         addressCountry: ADDRESS.country,
       },
-      hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-        `${SITE_NAME}, ${ADDRESS.street}, ${ADDRESS.city}`,
-      )}`,
+      hasMap: GOOGLE_MAPS_URL,
       openingHoursSpecification: {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: OPENING_HOURS.days,
@@ -202,7 +201,7 @@ export const clinicJsonLd = {
         "Chequeos médicos",
         "Pericias médicas",
       ],
-      sameAs: [LINKEDIN_URL],
+      sameAs: [LINKEDIN_URL, GOOGLE_MAPS_URL],
       makesOffer: [
         ...Object.values(servicePages).map((page) => ({
           "@type": "Offer",

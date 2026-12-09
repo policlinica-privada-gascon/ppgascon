@@ -4,6 +4,7 @@ import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import {
   EMAIL,
+  GOOGLE_MAPS_URL,
   LINKEDIN_URL,
   PERICIAS_URL,
   PHONE_2_LABEL,
@@ -63,7 +64,8 @@ describe("seo", () => {
     expect(clinic).toMatchObject({
       email: EMAIL,
       logo: `${SITE_URL}/icon.png`,
-      sameAs: [LINKEDIN_URL],
+      hasMap: GOOGLE_MAPS_URL,
+      sameAs: [LINKEDIN_URL, GOOGLE_MAPS_URL],
       openingHoursSpecification: {
         dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
         opens: "08:30",

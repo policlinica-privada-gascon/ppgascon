@@ -27,6 +27,8 @@ export const ADDRESS = {
 } as const;
 export const PORTAL_URL = "https://enterprise.ppgascon.com:8001/login";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/10782538/";
+/** Ficha de Google Maps (Perfil de Empresa), por su CID: no depende del zoom ni del idioma. */
+export const GOOGLE_MAPS_URL = "https://maps.google.com/?cid=1448282233753037519";
 export const PERICIAS_URL = "https://dralejandromarino.com/";
 
 export const navLinks = [

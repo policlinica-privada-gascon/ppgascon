@@ -6,6 +6,8 @@ import {
   EMAIL,
   EMAIL_URL,
   LINKEDIN_URL,
+  PHONE_2_LABEL,
+  PHONE_2_URL,
   PHONE_LABEL,
   PHONE_URL,
   WHATSAPP_LABEL,
@@ -36,9 +38,13 @@ export function SiteFooter() {
         <div className="mt-5 hidden h-px bg-brand-deep nav:block" />
         <div className="mt-3 flex flex-col gap-3 nav:mt-5 nav:flex-row nav:items-center nav:justify-between">
           <p className="text-xs leading-[1.5]">
-            Teléfono:{" "}
+            Teléfonos:{" "}
             <a href={PHONE_URL} data-testid={testIds.footerPhone}>
               {PHONE_LABEL}
+            </a>
+            {" / "}
+            <a href={PHONE_2_URL} data-testid={testIds.footerPhone2}>
+              {PHONE_2_LABEL}
             </a>
             {" · "}
             WhatsApp:{" "}

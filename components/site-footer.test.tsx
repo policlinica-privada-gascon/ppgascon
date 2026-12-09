@@ -2,6 +2,8 @@ import { render, screen } from "@testing-library/react";
 import { SiteFooter } from "@/components/site-footer";
 import {
   LINKEDIN_URL,
+  PHONE_2_LABEL,
+  PHONE_2_URL,
   PHONE_LABEL,
   PHONE_URL,
   WHATSAPP_LABEL,
@@ -19,6 +21,10 @@ describe("SiteFooter", () => {
     expect(phone).toHaveAttribute("href", PHONE_URL);
     expect(phone).toHaveTextContent(PHONE_LABEL);
     expect(phone).not.toHaveAttribute("target");
+
+    const phone2 = screen.getByTestId(testIds.footerPhone2);
+    expect(phone2).toHaveAttribute("href", PHONE_2_URL);
+    expect(phone2).toHaveTextContent(PHONE_2_LABEL);
 
     const whatsapp = screen.getByTestId(testIds.footerWhatsapp);
     expect(whatsapp).toHaveAttribute("href", WHATSAPP_URL);

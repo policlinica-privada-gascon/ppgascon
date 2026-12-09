@@ -6,6 +6,8 @@ export const WHATSAPP_INFO_URL = `${WHATSAPP_URL}?text=${encodeURIComponent(
 
 export const PHONE_URL = "tel:+542234511812";
 export const PHONE_LABEL = "0223 451 1812";
+export const PHONE_2_URL = "tel:+542234519951";
+export const PHONE_2_LABEL = "0223 451 9951";
 export const WHATSAPP_LABEL = "+54 9 223 602-8090";
 export const EMAIL = "info@ppgascon.com";
 export const EMAIL_URL = `mailto:${EMAIL}`;

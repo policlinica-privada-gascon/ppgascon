@@ -4,6 +4,7 @@ import {
   EMAIL,
   LINKEDIN_URL,
   PERICIAS_URL,
+  PHONE_2_URL,
   PHONE_URL,
   WHATSAPP_URL,
 } from "@/lib/contact";
@@ -167,6 +168,13 @@ export const clinicJsonLd = {
           contactType: "customer service",
           telephone,
           email: EMAIL,
+          areaServed: "AR",
+          availableLanguage: "es",
+        },
+        {
+          "@type": "ContactPoint",
+          contactType: "customer service",
+          telephone: PHONE_2_URL.replace(/^tel:/, ""),
           areaServed: "AR",
           availableLanguage: "es",
         },

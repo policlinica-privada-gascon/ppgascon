@@ -4,6 +4,8 @@ import {
   EMAIL_URL,
   LINKEDIN_URL,
   PERICIAS_URL,
+  PHONE_2_LABEL,
+  PHONE_2_URL,
   PHONE_LABEL,
   PHONE_URL,
   PORTAL_URL,
@@ -17,6 +19,8 @@ describe("contacto", () => {
   it("expone teléfono, WhatsApp, portal y redes", () => {
     expect(PHONE_URL).toBe("tel:+542234511812");
     expect(PHONE_LABEL).toBe("0223 451 1812");
+    expect(PHONE_2_URL).toBe("tel:+542234519951");
+    expect(PHONE_2_LABEL).toBe("0223 451 9951");
     expect(WHATSAPP_URL).toBe("https://wa.me/5492236028090");
     expect(WHATSAPP_LABEL).toBe("+54 9 223 602-8090");
     expect(PORTAL_URL).toBe("https://enterprise.ppgascon.com:8001/login");

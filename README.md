@@ -15,7 +15,7 @@ La barra tiene esos tres enlaces y un solo botón, **Portal empresas**, que abre
 
 ## Contacto
 
-- Teléfono: 0223 451 1812
+- Teléfonos: 0223 451 1812 y 0223 451 9951
 - WhatsApp: +54 9 223 602-8090
 - LinkedIn de la clínica
 

@@ -6,6 +6,7 @@ import {
   EMAIL,
   LINKEDIN_URL,
   PERICIAS_URL,
+  PHONE_2_LABEL,
   PHONE_LABEL,
   PHONE_URL,
 } from "@/lib/contact";
@@ -89,6 +90,7 @@ describe("seo", () => {
     }
     expect(text).toContain(EMAIL);
     expect(text).toContain(PHONE_LABEL);
+    expect(text).toContain(PHONE_2_LABEL);
     expect(text).toContain(`${SITE_URL}/contacto`);
     expect(text.endsWith("\n")).toBe(true);
   });

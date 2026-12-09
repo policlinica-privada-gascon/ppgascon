@@ -6,6 +6,8 @@ import {
   ADDRESS,
   EMAIL,
   EMAIL_URL,
+  PHONE_2_LABEL,
+  PHONE_2_URL,
   PHONE_LABEL,
   PHONE_URL,
   WHATSAPP_LABEL,
@@ -52,10 +54,15 @@ export default function ContactoPage() {
               </p>
               <dl className="mt-4 flex flex-col gap-4 text-sm leading-[1.5]">
                 <div>
-                  <dt className="text-xs text-ink-muted">Teléfono</dt>
+                  <dt className="text-xs text-ink-muted">Teléfonos</dt>
                   <dd className="mt-1 font-semibold text-ink">
                     <a href={PHONE_URL} data-testid={testIds.contactPhone}>
                       {PHONE_LABEL}
+                    </a>
+                  </dd>
+                  <dd className="mt-1 font-semibold text-ink">
+                    <a href={PHONE_2_URL} data-testid={testIds.contactPhone2}>
+                      {PHONE_2_LABEL}
                     </a>
                   </dd>
                 </div>

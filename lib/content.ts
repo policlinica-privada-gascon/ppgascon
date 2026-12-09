@@ -42,14 +42,14 @@ export const serviceCards: ServiceCard[] = [
     number: "02",
     title: "Urgencia médica ambulatoria",
     detail:
-      "Consultas, clínica, traumatología y radiología ambulatoria. Kinesiología, enfermería, psicología y laboratorio.",
+      "Consultas, clínica, traumatología y radiología ambulatoria. Kinesiología, enfermería y psicología.",
     href: "/urgencia-medica-ambulatoria",
   },
   {
     number: "03",
     title: "Chequeos médicos personales",
     detail:
-      "Ejecutivos, personal de empresas, particulares, deportistas, adultos, jóvenes y adultos mayores. Dietología.",
+      "Ejecutivos, personal de empresas, particulares, deportistas, adultos, jóvenes y adultos mayores.",
     href: "/examenes",
   },
   {
@@ -141,7 +141,7 @@ export const servicePages: Record<string, ServicePageContent> = {
     path: "/urgencia-medica-ambulatoria",
     metadataTitle: "Urgencia médica ambulatoria",
     description:
-      "Consultas y prácticas de urgencia médica ambulatoria, sin internación, en Mar del Plata: clínica, traumatología, radiología y laboratorio.",
+      "Consultas y prácticas de urgencia médica ambulatoria, sin internación, en Mar del Plata: clínica, traumatología y radiología.",
     eyebrow: "URGENCIA",
     title: "Urgencia médica ambulatoria",
     lede: "Consultas y prácticas de urgencia ambulatoria, sin internación.",
@@ -163,7 +163,7 @@ export const servicePages: Record<string, ServicePageContent> = {
       {
         number: "02",
         title: "Diagnóstico y cirugía",
-        text: "Traumatología, radiología y laboratorio de urgencia. Cirugía de urgencia ambulatoria.",
+        text: "Traumatología y radiología de urgencia. Cirugía de urgencia ambulatoria.",
       },
       {
         number: "03",
@@ -178,7 +178,6 @@ export const servicePages: Record<string, ServicePageContent> = {
         "Traumatología de urgencia ambulatoria.",
         "Cirugía de urgencia ambulatoria.",
         "Radiología de urgencia.",
-        "Laboratorio de urgencia.",
         "Kinesiología y masoterapia.",
         "Terapia ocupacional.",
       ],
@@ -225,8 +224,8 @@ export const servicePages: Record<string, ServicePageContent> = {
       },
       {
         number: "03",
-        title: "Estudios y dietología",
-        text: "Dietología, gerontología y estudio de enfermedades cerebrovasculares.",
+        title: "Estudios y gerontología",
+        text: "Gerontología y servicios complementarios de estudio, diagnóstico y tratamiento.",
       },
     ],
     items: {
@@ -236,14 +235,12 @@ export const servicePages: Record<string, ServicePageContent> = {
         "Particulares.",
         "Deportistas.",
         "Adultos.",
-        "Jóvenes.",
       ],
       right: [
+        "Jóvenes.",
         "Adultos mayores.",
-        "Dietología.",
         "Gerontología.",
         "Servicios complementarios de estudio, diagnóstico y tratamiento.",
-        "Estudio, diagnóstico y tratamiento de enfermedades cerebrovasculares.",
       ],
     },
     closing: "Solicitar un chequeo",

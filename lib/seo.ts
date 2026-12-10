@@ -4,20 +4,21 @@ import {
   EMAIL,
   GOOGLE_MAPS_URL,
   LINKEDIN_URL,
+  MAIN_PHONE,
   OPENING_HOURS,
-  PERICIAS_URL,
-  PHONE_2_URL,
-  PHONE_URL,
-  WHATSAPP_URL,
+  PHONES,
+  WHATSAPP,
 } from "@/lib/contact";
-import { servicePages } from "@/lib/content";
+import { pericias, servicePages } from "@/lib/content";
+import { routes } from "@/lib/routes";
+import {
+  absoluteUrl,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_SHORT_NAME,
+  SITE_URL,
+} from "@/lib/site";
 
-export const SITE_HOST = "ppgascon.com";
-export const SITE_URL = `https://${SITE_HOST}`;
-export const SITE_NAME = "Policlínica Privada Gascón";
-export const SITE_SHORT_NAME = "PPG";
-export const SITE_DESCRIPTION =
-  "Medicina laboral y asesoría médico-legal para empresas en Mar del Plata. Desde 1978.";
 export const HOME_TITLE = `${SITE_NAME} | Medicina laboral en Mar del Plata`;
 export const HOME_DESCRIPTION =
   "Medicina laboral, exámenes preocupacionales, control de ausentismo, urgencia médica ambulatoria y chequeos en Mar del Plata. Asesoría médico-legal para empresas desde 1978.";
@@ -31,11 +32,6 @@ export const SOCIAL_IMAGE = {
   height: 630,
   alt: "Policlínica Privada Gascón, medicina laboral en Mar del Plata",
 } as const;
-
-export function absoluteUrl(path: string) {
-  if (path === "/") return SITE_URL;
-  return `${SITE_URL}${path}`;
-}
 
 export function pageMetadata({
   title,
@@ -100,7 +96,7 @@ export function webPageJsonLd({
   };
   const graph: Record<string, unknown>[] = [page];
 
-  if (path !== "/") {
+  if (path !== routes.home) {
     const breadcrumbId = `${url}#breadcrumb`;
     page.breadcrumb = { "@id": breadcrumbId };
     graph.push({
@@ -129,8 +125,6 @@ export function webPageJsonLd({
   };
 }
 
-const telephone = PHONE_URL.replace(/^tel:/, "");
-
 const areaServed = [
   { "@type": "City", name: "Mar del Plata" },
   { "@type": "AdministrativeArea", name: "Partido de General Pueyrredon" },
@@ -149,8 +143,8 @@ export const clinicJsonLd = {
       description: SITE_DESCRIPTION,
       image: `${SITE_URL}/fotos/detalle-laboral.jpg`,
       logo: `${SITE_URL}/icon.png`,
-      telephone,
-      email: EMAIL,
+      telephone: MAIN_PHONE.number,
+      email: EMAIL.address,
       foundingDate: "1978",
       address: {
         "@type": "PostalAddress",
@@ -169,25 +163,19 @@ export const clinicJsonLd = {
       },
       areaServed,
       contactPoint: [
-        {
+        // El correo se publica junto a la línea principal.
+        ...PHONES.map((phone) => ({
           "@type": "ContactPoint",
           contactType: "customer service",
-          telephone,
-          email: EMAIL,
+          telephone: phone.number,
+          ...(phone === MAIN_PHONE ? { email: EMAIL.address } : {}),
           areaServed: "AR",
           availableLanguage: "es",
-        },
-        {
-          "@type": "ContactPoint",
-          contactType: "customer service",
-          telephone: PHONE_2_URL.replace(/^tel:/, ""),
-          areaServed: "AR",
-          availableLanguage: "es",
-        },
+        })),
         {
           "@type": "ContactPoint",
           contactType: "WhatsApp",
-          url: WHATSAPP_URL,
+          url: WHATSAPP.url,
           availableLanguage: "es",
         },
       ],
@@ -218,12 +206,11 @@ export const clinicJsonLd = {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Pericias médicas",
-            description:
-              "Evaluaciones médico-legales, determinación de incapacidades e informes para empresas, estudios jurídicos y particulares.",
-            url: PERICIAS_URL,
+            name: pericias.title,
+            description: pericias.description,
+            url: pericias.url,
             // Mismo identificador que declara dralejandromarino.com para el médico.
-            provider: { "@id": `${PERICIAS_URL.replace(/\/$/, "")}/#medico` },
+            provider: { "@id": `${pericias.url.replace(/\/$/, "")}/#medico` },
           },
         },
       ],
@@ -285,7 +272,7 @@ export const rootMetadata: Metadata = {
 export const homeSeo = {
   title: HOME_TITLE,
   description: HOME_DESCRIPTION,
-  path: "/",
+  path: routes.home,
   absolute: true,
 } as const;
 
@@ -293,5 +280,5 @@ export const contactSeo = {
   title: "Contacto",
   description:
     "Escriba a la Policlínica Privada Gascón: formulario de consulta, teléfono, WhatsApp y correo. Gascón 1622, Mar del Plata.",
-  path: "/contacto",
+  path: routes.contacto,
 } as const;

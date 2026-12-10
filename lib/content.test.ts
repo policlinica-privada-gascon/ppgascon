@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { PERICIAS_URL, navLinks } from "@/lib/contact";
+import { PERICIAS_URL } from "@/lib/contact";
+import { navLinks } from "@/lib/pages";
 import { serviceCards, servicePages } from "@/lib/content";
 
 function assetExists(src: string) {

@@ -2,8 +2,8 @@ import { ButtonLink } from "@/components/button-link";
 import { CheckList } from "@/components/check-list";
 import { ClinicPhoto } from "@/components/clinic-photo";
 import { Container } from "@/components/container";
-import { WHATSAPP_URL } from "@/lib/contact";
-import { ART_NOTE, programItems } from "@/lib/content";
+import { WHATSAPP } from "@/lib/contact";
+import { ART_NOTE, programItems, programSummary } from "@/lib/content";
 import { testIds } from "@/lib/test-ids";
 
 export function Program() {
@@ -24,16 +24,13 @@ export function Program() {
             <h2 className="hidden font-display text-[56px] leading-[1.1] font-bold tracking-[-0.035em] text-mint nav:block">
               Programa de Medicina Laboral para Empresas
             </h2>
-            <p className="text-lg leading-[1.7]">
-              Un abono mensual para resolver de forma continua y organizada las
-              necesidades médico-laborales de la empresa.
-            </p>
+            <p className="text-lg leading-[1.7]">{programSummary}</p>
             <CheckList left={programItems.left} right={programItems.right} tone="dark" />
             <div className="h-px bg-on-dark" />
             <p className="text-xs leading-[1.5]">{ART_NOTE}</p>
             <div>
               <ButtonLink
-                href={WHATSAPP_URL}
+                href={WHATSAPP.url}
                 external
                 variant="mint"
                 testId={testIds.homeEvaluarPrograma}

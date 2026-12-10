@@ -10,7 +10,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import nodemailer from "nodemailer";
 import type { Consultation } from "@/lib/consultation";
-import { SITE_HOST, SITE_NAME } from "@/lib/seo";
+import { SITE_HOST, SITE_NAME } from "@/lib/site";
 import { buildConsultationHtml, buildConsultationText } from "./consultation-email";
 import { toPlainText } from "./plain-text";
 

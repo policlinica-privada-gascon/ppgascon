@@ -1,4 +1,5 @@
 import { PERICIAS_URL } from "@/lib/contact";
+import { routes } from "@/lib/routes";
 
 export const ART_NOTE =
   "El programa complementa la cobertura de la ART y no la reemplaza. Las prestaciones extraordinarias y los servicios no incluidos se presupuestan por separado.";
@@ -8,6 +9,10 @@ export const trustSignals = [
   "Gestión trazable",
   "Cobertura regional",
 ] as const;
+
+/** Qué es el programa, en una frase. Lo usan la sección del inicio y `llms.txt`. */
+export const programSummary =
+  "Un abono mensual para resolver de forma continua y organizada las necesidades médico-laborales de la empresa.";
 
 export const programItems = {
   left: [
@@ -22,50 +27,14 @@ export const programItems = {
   ],
 } as const;
 
-export type ServiceCard = {
-  number: string;
-  title: string;
-  detail: string;
-  href: string;
-  external?: boolean;
-};
-
-export const serviceCards: ServiceCard[] = [
-  {
-    number: "01",
-    title: "Medicina laboral, industrial y comercial",
-    detail:
-      "Accidentes de trabajo, siniestros de ART y exámenes médicos. Ausentismo, juntas y medicina legal para la empresa.",
-    href: "/medicina-laboral",
-  },
-  {
-    number: "02",
-    title: "Urgencia médica ambulatoria",
-    detail:
-      "Consultas, clínica, traumatología y radiología ambulatoria. Kinesiología, enfermería y psicología.",
-    href: "/urgencia-medica-ambulatoria",
-  },
-  {
-    number: "03",
-    title: "Chequeos médicos personales",
-    detail:
-      "Ejecutivos, personal de empresas, particulares, deportistas, adultos, jóvenes y adultos mayores.",
-    href: "/examenes",
-  },
-  {
-    number: "04",
-    title: "Pericias médicas",
-    detail:
-      "Evaluaciones médico-legales, determinación de incapacidades e informes para empresas, estudios jurídicos y particulares.",
-    href: PERICIAS_URL,
-    external: true,
-  },
-];
-
 export type DetailPhotoHeight = 341 | 335 | 242;
 
 export type ServicePageContent = {
   path: string;
+  /** Texto del enlace en la navegación principal. */
+  navLabel: string;
+  /** Resumen de la ficha del inicio. */
+  summary: string;
   metadataTitle: string;
   description: string;
   eyebrow: string;
@@ -79,9 +48,15 @@ export type ServicePageContent = {
   closing: string;
 };
 
-export const servicePages: Record<string, ServicePageContent> = {
+export type ServiceKey = "laboral" | "urgencia" | "examenes";
+
+/** Páginas de servicio, en el orden en que aparecen en la navegación y en el inicio. */
+export const servicePages: Record<ServiceKey, ServicePageContent> = {
   laboral: {
-    path: "/medicina-laboral",
+    path: routes.medicinaLaboral,
+    navLabel: "Medicina laboral",
+    summary:
+      "Accidentes de trabajo, siniestros de ART y exámenes médicos. Ausentismo, juntas y medicina legal para la empresa.",
     metadataTitle: "Medicina laboral, industrial y comercial",
     description:
       "Exámenes preocupacionales y periódicos, control de ausentismo, ART y medicina legal para empresas en Mar del Plata. El programa complementa la cobertura de la ART y no la reemplaza.",
@@ -138,7 +113,10 @@ export const servicePages: Record<string, ServicePageContent> = {
     closing: "Solicitar información sobre medicina laboral",
   },
   urgencia: {
-    path: "/urgencia-medica-ambulatoria",
+    path: routes.urgencia,
+    navLabel: "Urgencia médica ambulatoria",
+    summary:
+      "Consultas, clínica, traumatología y radiología ambulatoria. Kinesiología, enfermería y psicología.",
     metadataTitle: "Urgencia médica ambulatoria",
     description:
       "Consultas y prácticas de urgencia médica ambulatoria, sin internación, en Mar del Plata: clínica, traumatología y radiología.",
@@ -190,7 +168,10 @@ export const servicePages: Record<string, ServicePageContent> = {
     closing: "Solicitar información sobre urgencia",
   },
   examenes: {
-    path: "/examenes",
+    path: routes.examenes,
+    navLabel: "Exámenes",
+    summary:
+      "Ejecutivos, personal de empresas, particulares, deportistas, adultos, jóvenes y adultos mayores.",
     metadataTitle: "Chequeos médicos personales",
     description:
       "Chequeos médicos en Mar del Plata para ejecutivos, personal de empresas, particulares, deportistas, adultos, jóvenes y adultos mayores.",
@@ -240,3 +221,29 @@ export const servicePages: Record<string, ServicePageContent> = {
     closing: "Solicitar un chequeo",
   },
 };
+
+/** Pericias médicas: servicio externo, a cargo del Dr. Alejandro Marino. */
+export const pericias = {
+  title: "Pericias médicas",
+  description:
+    "Evaluaciones médico-legales, determinación de incapacidades e informes para empresas, estudios jurídicos y particulares.",
+  url: PERICIAS_URL,
+} as const;
+
+export type ServiceCard = {
+  number: string;
+  title: string;
+  detail: string;
+  href: string;
+  external?: boolean;
+};
+
+/** Fichas del inicio: una por página de servicio y, al final, las pericias. */
+export const serviceCards: ServiceCard[] = [
+  ...Object.values(servicePages).map((page) => ({
+    title: page.title,
+    detail: page.summary,
+    href: page.path,
+  })),
+  { title: pericias.title, detail: pericias.description, href: pericias.url, external: true },
+].map((card, index) => ({ ...card, number: String(index + 1).padStart(2, "0") }));

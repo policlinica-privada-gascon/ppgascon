@@ -4,7 +4,7 @@ import { CheckList } from "@/components/check-list";
 import { ClinicPhoto } from "@/components/clinic-photo";
 import { Container } from "@/components/container";
 import { JsonLd } from "@/components/json-ld";
-import { WHATSAPP_URL } from "@/lib/contact";
+import { WHATSAPP } from "@/lib/contact";
 import type { ServicePageContent } from "@/lib/content";
 import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { testIds } from "@/lib/test-ids";
@@ -55,7 +55,7 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
             <p className="text-lg leading-[1.7] text-ink-secondary">{page.lede}</p>
             <div className="flex flex-col items-start gap-4 nav:flex-row nav:items-center">
               <ButtonLink
-                href={WHATSAPP_URL}
+                href={WHATSAPP.url}
                 external
                 testId={testIds.serviceSolicitarInformacion}
               >
@@ -135,7 +135,7 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
           {page.closing}
         </h2>
         <div className="shrink-0">
-          <ButtonLink href={WHATSAPP_URL} external testId={testIds.serviceSolicitarCierre}>
+          <ButtonLink href={WHATSAPP.url} external testId={testIds.serviceSolicitarCierre}>
             Solicitar información
           </ButtonLink>
         </div>

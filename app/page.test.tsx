@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import HomePage, { metadata as homeMetadata } from "@/app/page";
-import { WHATSAPP_INFO_URL, WHATSAPP_URL } from "@/lib/contact";
+import { WHATSAPP } from "@/lib/contact";
 import { serviceCards } from "@/lib/content";
 import { serviceCardTestId, testIds } from "@/lib/test-ids";
 
@@ -16,7 +16,7 @@ describe("inicio", () => {
     ).toBeInTheDocument();
 
     const info = screen.getByTestId(testIds.homeSolicitarInformacion);
-    expect(info).toHaveAttribute("href", WHATSAPP_INFO_URL);
+    expect(info).toHaveAttribute("href", WHATSAPP.infoUrl);
     expect(info).toHaveAttribute("target", "_blank");
 
     const servicesLink = screen.getByTestId(testIds.homeConocerServicios);
@@ -37,7 +37,7 @@ describe("inicio", () => {
     }
 
     const program = screen.getByTestId(testIds.homeEvaluarPrograma);
-    expect(program).toHaveAttribute("href", WHATSAPP_URL);
+    expect(program).toHaveAttribute("href", WHATSAPP.url);
     expect(program).toHaveAttribute("target", "_blank");
     expect(program).toHaveClass("btn-mint");
     expect(screen.getByTestId(testIds.homeProgram)).toHaveTextContent(

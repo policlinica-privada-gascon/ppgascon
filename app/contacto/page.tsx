@@ -2,20 +2,9 @@ import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact-form";
 import { Container } from "@/components/container";
 import { JsonLd } from "@/components/json-ld";
-import {
-  ADDRESS,
-  EMAIL,
-  EMAIL_URL,
-  OPENING_HOURS,
-  PHONE_2_LABEL,
-  PHONE_2_URL,
-  PHONE_LABEL,
-  PHONE_URL,
-  WHATSAPP_LABEL,
-  WHATSAPP_URL,
-} from "@/lib/contact";
+import { ADDRESS, EMAIL, OPENING_HOURS, PHONES, WHATSAPP } from "@/lib/contact";
 import { contactSeo, pageMetadata, webPageJsonLd } from "@/lib/seo";
-import { testIds } from "@/lib/test-ids";
+import { phoneTestId, testIds } from "@/lib/test-ids";
 
 export const metadata: Metadata = pageMetadata(contactSeo);
 
@@ -56,35 +45,32 @@ export default function ContactoPage() {
               <dl className="mt-4 flex flex-col gap-4 text-sm leading-[1.5]">
                 <div>
                   <dt className="text-xs text-ink-muted">Teléfonos</dt>
-                  <dd className="mt-1 font-semibold text-ink">
-                    <a href={PHONE_URL} data-testid={testIds.contactPhone}>
-                      {PHONE_LABEL}
-                    </a>
-                  </dd>
-                  <dd className="mt-1 font-semibold text-ink">
-                    <a href={PHONE_2_URL} data-testid={testIds.contactPhone2}>
-                      {PHONE_2_LABEL}
-                    </a>
-                  </dd>
+                  {PHONES.map((phone, index) => (
+                    <dd key={phone.number} className="mt-1 font-semibold text-ink">
+                      <a href={phone.url} data-testid={phoneTestId("contact", index)}>
+                        {phone.label}
+                      </a>
+                    </dd>
+                  ))}
                 </div>
                 <div>
                   <dt className="text-xs text-ink-muted">WhatsApp</dt>
                   <dd className="mt-1 font-semibold text-ink">
                     <a
-                      href={WHATSAPP_URL}
+                      href={WHATSAPP.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       data-testid={testIds.contactWhatsapp}
                     >
-                      {WHATSAPP_LABEL}
+                      {WHATSAPP.label}
                     </a>
                   </dd>
                 </div>
                 <div>
                   <dt className="text-xs text-ink-muted">Correo</dt>
                   <dd className="mt-1 font-semibold text-ink">
-                    <a href={EMAIL_URL} data-testid={testIds.contactEmail}>
-                      {EMAIL}
+                    <a href={EMAIL.url} data-testid={testIds.contactEmail}>
+                      {EMAIL.address}
                     </a>
                   </dd>
                 </div>

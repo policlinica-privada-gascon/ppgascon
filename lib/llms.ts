@@ -11,18 +11,17 @@ import {
   EMAIL,
   LINKEDIN_URL,
   OPENING_HOURS,
-  PERICIAS_URL,
-  PHONE_2_LABEL,
-  PHONE_LABEL,
+  PHONES,
   PORTAL_URL,
-  WHATSAPP_LABEL,
-  WHATSAPP_URL,
+  WHATSAPP,
 } from "@/lib/contact";
-import { ART_NOTE, programItems, servicePages } from "@/lib/content";
-import { absoluteUrl, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { ART_NOTE, pericias, programItems, programSummary, servicePages } from "@/lib/content";
+import { routes } from "@/lib/routes";
+import { absoluteUrl, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 /** Arma el documento completo, con un salto de línea final. */
 export function buildLlmsTxt() {
+  const contactUrl = absoluteUrl(routes.contacto);
   const services = Object.values(servicePages);
 
   const serviceSections = services.map((page) =>
@@ -45,13 +44,13 @@ export function buildLlmsTxt() {
     "## Servicios",
     "",
     ...serviceSections.flatMap((section) => [section, ""]),
-    "### Pericias médicas",
+    `### ${pericias.title}`,
     "",
-    `Evaluaciones médico-legales, determinación de incapacidades e informes para empresas, estudios jurídicos y particulares, a cargo del Dr. Alejandro Marino: ${PERICIAS_URL}`,
+    `${pericias.description.replace(/\.$/, "")}, a cargo del Dr. Alejandro Marino: ${pericias.url}`,
     "",
     "## Programa de Medicina Laboral para Empresas",
     "",
-    "Un abono mensual para resolver de forma continua y organizada las necesidades médico-laborales de la empresa.",
+    programSummary,
     "",
     ...[...programItems.left, ...programItems.right].map((item) => `- ${item}`),
     "",
@@ -61,10 +60,10 @@ export function buildLlmsTxt() {
     "",
     `- Dirección: ${ADDRESS.street}, ${ADDRESS.postalCode} ${ADDRESS.city}, ${ADDRESS.region}, Argentina`,
     `- Horario: ${OPENING_HOURS.label}`,
-    `- Teléfonos: ${PHONE_LABEL} / ${PHONE_2_LABEL}`,
-    `- WhatsApp: ${WHATSAPP_LABEL} (${WHATSAPP_URL})`,
-    `- Correo: ${EMAIL}`,
-    `- Formulario de contacto: ${absoluteUrl("/contacto")}`,
+    `- Teléfonos: ${PHONES.map((phone) => phone.label).join(" / ")}`,
+    `- WhatsApp: ${WHATSAPP.label} (${WHATSAPP.url})`,
+    `- Correo: ${EMAIL.address}`,
+    `- Formulario de contacto: ${contactUrl}`,
     `- Portal empresas (clientes): ${PORTAL_URL}`,
     `- LinkedIn: ${LINKEDIN_URL}`,
     "- Zona de atención: Mar del Plata y zona de influencia",
@@ -75,7 +74,7 @@ export function buildLlmsTxt() {
     ...services.map(
       (page) => `- [${page.title}](${absoluteUrl(page.path)}): ${page.lede}`,
     ),
-    `- [Contacto](${absoluteUrl("/contacto")}): formulario de consulta, teléfono, WhatsApp y correo`,
+    `- [Contacto](${contactUrl}): formulario de consulta, teléfono, WhatsApp y correo`,
   ];
 
   return `${lines.join("\n").trimEnd()}\n`;

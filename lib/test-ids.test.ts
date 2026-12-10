@@ -1,4 +1,4 @@
-import { navLinks } from "@/lib/contact";
+import { navLinks } from "@/lib/pages";
 import { serviceCards } from "@/lib/content";
 import { navLinkTestId, serviceCardTestId, testIds } from "@/lib/test-ids";
 

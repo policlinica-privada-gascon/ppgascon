@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/components/button-link";
 import { Container } from "@/components/container";
+import { routes } from "@/lib/routes";
 import { testIds } from "@/lib/test-ids";
 
 export function Coverage() {
@@ -18,7 +19,7 @@ export function Coverage() {
             necesidades de cada empresa.
           </p>
           <div className="mt-4">
-            <ButtonLink href="/contacto" testId={testIds.homeContactarnos}>
+            <ButtonLink href={routes.contacto} testId={testIds.homeContactarnos}>
               Contactarnos
             </ButtonLink>
           </div>

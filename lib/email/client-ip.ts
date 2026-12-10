@@ -16,15 +16,14 @@ const ipv6 = /^[0-9a-f:.]{2,45}$/i;
 /**
  * Elige una IP usable para identificar el intento.
  *
- * Prefiere `x-real-ip`. Si no es válida, toma el último tramo de
- * `x-forwarded-for`. Sin ninguna, devuelve `local`: en desarrollo todos los
- * envíos comparten ese mismo cupo.
+ * Toma el último tramo de `x-forwarded-for`. Si no trae una IP válida,
+ * devuelve `local`: en desarrollo todos los envíos comparten ese mismo cupo.
+ *
+ * No lee `x-real-ip`: si el proxy no la reemplaza, el cliente la puede
+ * inventar en cada envío y esquivar el cupo.
  */
 export async function clientIp() {
   const headerList = await headers();
-  const realIp = headerList.get("x-real-ip")?.trim() ?? "";
-
-  if (isIp(realIp)) return realIp;
 
   // Vale el último tramo: lo agrega el proxy de Hostinger, mientras que los
   // anteriores los puede inventar el cliente.

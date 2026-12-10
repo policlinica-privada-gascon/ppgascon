@@ -28,43 +28,38 @@ describe("clientIp", () => {
     headers.mockReset();
   });
 
-  it("prioriza x-real-ip cuando es una dirección válida", async () => {
-    setHeaders({
-      "x-real-ip": "  203.0.113.5  ",
-      "x-forwarded-for": "198.51.100.9",
-    });
-
-    await expect(clientIp()).resolves.toBe("203.0.113.5");
-  });
-
-  it("acepta el extremo de IPv4 y una IPv6 escrita en mayúsculas", async () => {
-    setHeaders({ "x-real-ip": "255.255.255.255" });
-    await expect(clientIp()).resolves.toBe("255.255.255.255");
-
-    setHeaders({ "x-real-ip": "2001:DB8::1" });
-    await expect(clientIp()).resolves.toBe("2001:DB8::1");
-  });
-
-  it("toma el último tramo de x-forwarded-for si x-real-ip no sirve", async () => {
-    setHeaders({
-      "x-real-ip": "no-es-una-ip",
-      "x-forwarded-for": "10.0.0.1, 2001:db8::2 ",
-    });
-
+  it("toma el último tramo de x-forwarded-for", async () => {
+    setHeaders({ "x-forwarded-for": "10.0.0.1, 2001:db8::2 " });
     await expect(clientIp()).resolves.toBe("2001:db8::2");
   });
 
-  it("devuelve local cuando ninguna cabecera trae una IP usable", async () => {
+  it("ignora x-real-ip, que el cliente puede inventar", async () => {
+    setHeaders({
+      "x-real-ip": "203.0.113.5",
+      "x-forwarded-for": "198.51.100.9",
+    });
+    await expect(clientIp()).resolves.toBe("198.51.100.9");
+
+    setHeaders({ "x-real-ip": "203.0.113.5" });
+    await expect(clientIp()).resolves.toBe("local");
+  });
+
+  it("acepta el extremo de IPv4 y una IPv6 escrita en mayúsculas", async () => {
+    setHeaders({ "x-forwarded-for": "255.255.255.255" });
+    await expect(clientIp()).resolves.toBe("255.255.255.255");
+
+    setHeaders({ "x-forwarded-for": "2001:DB8::1" });
+    await expect(clientIp()).resolves.toBe("2001:DB8::1");
+  });
+
+  it("devuelve local cuando x-forwarded-for no trae una IP usable", async () => {
     setHeaders({});
     await expect(clientIp()).resolves.toBe("local");
 
-    setHeaders({
-      "x-real-ip": "999.1.1.1",
-      "x-forwarded-for": "203.0.113.1, ",
-    });
+    setHeaders({ "x-forwarded-for": "999.1.1.1" });
     await expect(clientIp()).resolves.toBe("local");
 
-    setHeaders({ "x-real-ip": "zz:zz" });
+    setHeaders({ "x-forwarded-for": "zz:zz" });
     await expect(clientIp()).resolves.toBe("local");
 
     setHeaders({ "x-forwarded-for": "198.51.100.20, " });

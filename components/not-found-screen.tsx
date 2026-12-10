@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Wordmark } from "@/components/wordmark";
-import { SITE_NAME, SITE_URL, SOCIAL_IMAGE } from "@/lib/seo";
+import { SOCIAL_IMAGE } from "@/lib/seo";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { routes } from "@/lib/routes";
 import { testIds } from "@/lib/test-ids";
 
 export const notFoundTitle = "Página no encontrada";
@@ -34,9 +36,9 @@ export function NotFoundScreen() {
       data-testid={testIds.notFound}
       className="flex min-h-full w-full flex-1 flex-col items-center justify-center px-5 py-16 text-center"
     >
-      {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- full load; this document replaces the root layout */}
+      {/* `<a>` y no `Link`: carga completa, porque este documento reemplaza al layout raíz. */}
       <a
-        href="/"
+        href={routes.home}
         aria-label="Policlínica Privada Gascón, inicio"
         className="logo-link"
         data-testid={testIds.headerLogo}

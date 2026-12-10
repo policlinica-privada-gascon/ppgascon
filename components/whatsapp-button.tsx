@@ -1,11 +1,11 @@
 import Image from "next/image";
-import { WHATSAPP_URL } from "@/lib/contact";
+import { WHATSAPP } from "@/lib/contact";
 import { testIds } from "@/lib/test-ids";
 
 export function WhatsappButton() {
   return (
     <a
-      href={WHATSAPP_URL}
+      href={WHATSAPP.url}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Escribir por WhatsApp"

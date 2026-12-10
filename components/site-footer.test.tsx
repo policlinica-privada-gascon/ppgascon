@@ -1,14 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { SiteFooter } from "@/components/site-footer";
-import {
-  LINKEDIN_URL,
-  PHONE_2_LABEL,
-  PHONE_2_URL,
-  PHONE_LABEL,
-  PHONE_URL,
-  WHATSAPP_LABEL,
-  WHATSAPP_URL,
-} from "@/lib/contact";
+import { LINKEDIN_URL, PHONES, WHATSAPP } from "@/lib/contact";
 import { testIds } from "@/lib/test-ids";
 
 describe("SiteFooter", () => {
@@ -18,18 +10,18 @@ describe("SiteFooter", () => {
     expect(screen.getByTestId(testIds.footerLogo)).toHaveAttribute("href", "/");
 
     const phone = screen.getByTestId(testIds.footerPhone);
-    expect(phone).toHaveAttribute("href", PHONE_URL);
-    expect(phone).toHaveTextContent(PHONE_LABEL);
+    expect(phone).toHaveAttribute("href", PHONES[0].url);
+    expect(phone).toHaveTextContent(PHONES[0].label);
     expect(phone).not.toHaveAttribute("target");
 
     const phone2 = screen.getByTestId(testIds.footerPhone2);
-    expect(phone2).toHaveAttribute("href", PHONE_2_URL);
-    expect(phone2).toHaveTextContent(PHONE_2_LABEL);
+    expect(phone2).toHaveAttribute("href", PHONES[1].url);
+    expect(phone2).toHaveTextContent(PHONES[1].label);
 
     const whatsapp = screen.getByTestId(testIds.footerWhatsapp);
-    expect(whatsapp).toHaveAttribute("href", WHATSAPP_URL);
+    expect(whatsapp).toHaveAttribute("href", WHATSAPP.url);
     expect(whatsapp).toHaveAttribute("target", "_blank");
-    expect(whatsapp).toHaveTextContent(WHATSAPP_LABEL);
+    expect(whatsapp).toHaveTextContent(WHATSAPP.label);
 
     const linkedin = screen.getByTestId(testIds.footerLinkedin);
     expect(linkedin).toHaveAttribute("href", LINKEDIN_URL);

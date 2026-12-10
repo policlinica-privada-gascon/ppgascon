@@ -5,9 +5,9 @@
  * Policlínica, y texto plano, para los clientes que no muestran HTML. Los
  * datos de quien consulta pasan por el saneado de `plain-text`.
  */
-import { ADDRESS, PHONE_LABEL } from "@/lib/contact";
+import { ADDRESS, MAIN_PHONE } from "@/lib/contact";
 import { consultationTypeLabel, type Consultation } from "@/lib/consultation";
-import { SITE_HOST, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { SITE_HOST, SITE_NAME, SITE_URL } from "@/lib/site";
 import { escapeHtml, textToHtml, toPlainText } from "./plain-text";
 
 /** Familias con respaldo. El correo no puede depender de las fuentes del sitio. */
@@ -71,7 +71,7 @@ export function buildConsultationHtml(input: Consultation, markSrc?: string) {
                   ${mark ? `<td style="padding-right:14px;vertical-align:middle;">${mark}</td>` : ""}
                   <td style="vertical-align:middle;">
                     <p style="margin:0;font-size:20px;line-height:1.2;font-weight:700;color:#ffffff;">${escapeHtml(SITE_NAME)}</p>
-                    <p style="margin:4px 0 0;font-size:12px;line-height:1.5;color:${colors.onDark};">${escapeHtml(ADDRESS.street)} · ${escapeHtml(ADDRESS.city)} · ${escapeHtml(PHONE_LABEL)}</p>
+                    <p style="margin:4px 0 0;font-size:12px;line-height:1.5;color:${colors.onDark};">${escapeHtml(ADDRESS.street)} · ${escapeHtml(ADDRESS.city)} · ${escapeHtml(MAIN_PHONE.label)}</p>
                   </td>
                 </tr>
               </table>
@@ -113,7 +113,7 @@ export function buildConsultationText(input: Consultation) {
   const typeLabel = consultationTypeLabel(input.consultationType);
   const lines = [
     SITE_NAME,
-    `${ADDRESS.street} · ${ADDRESS.city} · ${PHONE_LABEL}`,
+    `${ADDRESS.street} · ${ADDRESS.city} · ${MAIN_PHONE.label}`,
     "",
     "Nueva consulta",
     "",

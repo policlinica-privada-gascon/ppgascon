@@ -3,9 +3,9 @@ import ExamenesPage from "@/app/examenes/page";
 import MedicinaLaboralPage from "@/app/medicina-laboral/page";
 import UrgenciaPage from "@/app/urgencia-medica-ambulatoria/page";
 import { serviceMetadata } from "@/components/service-page";
-import { WHATSAPP_URL } from "@/lib/contact";
+import { WHATSAPP } from "@/lib/contact";
 import { servicePages } from "@/lib/content";
-import { SITE_NAME } from "@/lib/seo";
+import { SITE_NAME } from "@/lib/site";
 import { testIds } from "@/lib/test-ids";
 
 const detailClass = {
@@ -83,7 +83,7 @@ describe("páginas de servicio", () => {
     ).toBeInTheDocument();
 
     const info = screen.getByTestId(testIds.serviceSolicitarInformacion);
-    expect(info).toHaveAttribute("href", WHATSAPP_URL);
+    expect(info).toHaveAttribute("href", WHATSAPP.url);
     expect(info).toHaveAttribute("target", "_blank");
 
     const alcance = screen.getByTestId(testIds.serviceVerAlcance);
@@ -114,7 +114,7 @@ describe("páginas de servicio", () => {
         name: content.closing,
       }),
     ).toBeInTheDocument();
-    expect(screen.getByTestId(testIds.serviceSolicitarCierre)).toHaveAttribute("href", WHATSAPP_URL);
+    expect(screen.getByTestId(testIds.serviceSolicitarCierre)).toHaveAttribute("href", WHATSAPP.url);
 
     const data = JSON.parse(
       document.querySelector('script[type="application/ld+json"]')?.textContent ?? "",

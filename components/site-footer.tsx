@@ -1,21 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
 import { Container } from "@/components/container";
 import { Wordmark } from "@/components/wordmark";
-import {
-  ADDRESS,
-  EMAIL,
-  EMAIL_URL,
-  LINKEDIN_URL,
-  OPENING_HOURS,
-  PHONE_2_LABEL,
-  PHONE_2_URL,
-  PHONE_LABEL,
-  PHONE_URL,
-  WHATSAPP_LABEL,
-  WHATSAPP_URL,
-} from "@/lib/contact";
-import { testIds } from "@/lib/test-ids";
+import { ADDRESS, EMAIL, LINKEDIN_URL, OPENING_HOURS, PHONES, WHATSAPP } from "@/lib/contact";
+import { routes } from "@/lib/routes";
+import { phoneTestId, testIds } from "@/lib/test-ids";
 
 /** Sitio de quien desarrolló la web, enlazado desde el crédito del pie. */
 const CREDIT_URL = "https://arcgabriel.com";
@@ -27,7 +17,7 @@ export function SiteFooter() {
       <Container className="pt-7 pb-24 nav:pt-10 nav:pb-24">
         <div className="flex items-start justify-between gap-4">
           <Link
-            href="/"
+            href={routes.home}
             aria-label="Policlínica Privada Gascón, inicio"
             className="logo-link"
             data-testid={testIds.footerLogo}
@@ -62,27 +52,28 @@ export function SiteFooter() {
         <div className="mt-3 flex flex-col gap-3 nav:mt-5 nav:flex-row nav:items-center nav:justify-between">
           <p className="text-xs leading-[1.5]">
             Teléfonos:{" "}
-            <a href={PHONE_URL} data-testid={testIds.footerPhone}>
-              {PHONE_LABEL}
-            </a>
-            {" / "}
-            <a href={PHONE_2_URL} data-testid={testIds.footerPhone2}>
-              {PHONE_2_LABEL}
-            </a>
+            {PHONES.map((phone, index) => (
+              <Fragment key={phone.number}>
+                {index > 0 ? " / " : null}
+                <a href={phone.url} data-testid={phoneTestId("footer", index)}>
+                  {phone.label}
+                </a>
+              </Fragment>
+            ))}
             {" · "}
             WhatsApp:{" "}
             <a
-              href={WHATSAPP_URL}
+              href={WHATSAPP.url}
               target="_blank"
               rel="noopener noreferrer"
               data-testid={testIds.footerWhatsapp}
             >
-              {WHATSAPP_LABEL}
+              {WHATSAPP.label}
             </a>
             {" · "}
             Correo:{" "}
-            <a href={EMAIL_URL} data-testid={testIds.footerEmail}>
-              {EMAIL}
+            <a href={EMAIL.url} data-testid={testIds.footerEmail}>
+              {EMAIL.address}
             </a>
           </p>
           <p className="shrink-0 text-xs leading-[1.5]" data-testid={testIds.footerCredit}>

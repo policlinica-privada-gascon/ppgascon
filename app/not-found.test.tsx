@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import NotFound, { metadata as notFoundMetadata } from "@/app/not-found";
 import { notFoundDescription } from "@/components/not-found-screen";
-import { SITE_NAME } from "@/lib/seo";
+import { SITE_NAME } from "@/lib/site";
 import { testIds } from "@/lib/test-ids";
 
 describe("página no encontrada", () => {

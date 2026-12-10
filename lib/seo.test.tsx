@@ -2,18 +2,11 @@ import { render } from "@testing-library/react";
 import { JsonLd } from "@/components/json-ld";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
-import {
-  EMAIL,
-  GOOGLE_MAPS_URL,
-  LINKEDIN_URL,
-  PERICIAS_URL,
-  PHONE_2_LABEL,
-  PHONE_LABEL,
-  PHONE_URL,
-} from "@/lib/contact";
+import { EMAIL, GOOGLE_MAPS_URL, LINKEDIN_URL, PERICIAS_URL, PHONES } from "@/lib/contact";
 import { buildLlmsTxt } from "@/lib/llms";
 import { servicePages } from "@/lib/content";
-import { absoluteUrl, clinicJsonLd, rootMetadata, SITE_URL } from "@/lib/seo";
+import { clinicJsonLd, rootMetadata } from "@/lib/seo";
+import { absoluteUrl, SITE_URL } from "@/lib/site";
 
 describe("seo", () => {
   it("arma URLs absolutas sin barra final en el inicio", () => {
@@ -35,7 +28,7 @@ describe("seo", () => {
     expect(clinic).toMatchObject({
       name: "Policlínica Privada Gascón",
       url: SITE_URL,
-      telephone: PHONE_URL.replace(/^tel:/, ""),
+      telephone: PHONES[0].number,
       address: {
         streetAddress: "Gascón 1622",
         addressLocality: "Mar del Plata",
@@ -62,7 +55,7 @@ describe("seo", () => {
       }),
     ]);
     expect(clinic).toMatchObject({
-      email: EMAIL,
+      email: EMAIL.address,
       logo: `${SITE_URL}/icon.png`,
       hasMap: GOOGLE_MAPS_URL,
       sameAs: [LINKEDIN_URL, GOOGLE_MAPS_URL],
@@ -95,9 +88,9 @@ describe("seo", () => {
       expect(text).toContain(`### ${page.title}`);
       expect(text).toContain(absoluteUrl(page.path));
     }
-    expect(text).toContain(EMAIL);
-    expect(text).toContain(PHONE_LABEL);
-    expect(text).toContain(PHONE_2_LABEL);
+    expect(text).toContain(EMAIL.address);
+    expect(text).toContain(PHONES[0].label);
+    expect(text).toContain(PHONES[1].label);
     expect(text).toContain("Lunes a viernes de 8:30 a 14 h");
     expect(text).toContain(`${SITE_URL}/contacto`);
     expect(text.endsWith("\n")).toBe(true);

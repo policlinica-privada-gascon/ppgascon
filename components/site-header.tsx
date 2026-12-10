@@ -7,7 +7,9 @@ import { useEffect, useState } from "react";
 import { ButtonLink } from "@/components/button-link";
 import { Container } from "@/components/container";
 import { Wordmark } from "@/components/wordmark";
-import { PORTAL_URL, navLinks } from "@/lib/contact";
+import { PORTAL_URL } from "@/lib/contact";
+import { navLinks } from "@/lib/pages";
+import { routes } from "@/lib/routes";
 import { navLinkTestId, portalTestId, testIds } from "@/lib/test-ids";
 
 export function SiteHeader() {
@@ -34,7 +36,7 @@ export function SiteHeader() {
     <header className="border-b border-line-soft bg-white" data-testid={testIds.header}>
       <Container className="flex items-center justify-between gap-6 py-3.5 min-[1280px]:py-[18px]">
         <Link
-          href="/"
+          href={routes.home}
           aria-label="Policlínica Privada Gascón, inicio"
           className="logo-link shrink-0"
           data-testid={testIds.headerLogo}

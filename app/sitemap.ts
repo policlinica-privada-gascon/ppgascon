@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { publicPages } from "@/lib/pages";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return publicPages.map((page) => ({

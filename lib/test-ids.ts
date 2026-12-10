@@ -62,6 +62,12 @@ export function portalTestId(viewport: "desktop" | "mobile") {
   return viewport === "desktop" ? testIds.portalDesktop : testIds.portalMobile;
 }
 
+/** Teléfonos de un bloque: el primero lleva el identificador base y los siguientes, `-2`, `-3`… */
+export function phoneTestId(scope: "footer" | "contact", index: number) {
+  const base = scope === "footer" ? testIds.footerPhone : testIds.contactPhone;
+  return index === 0 ? base : `${base}-${index + 1}`;
+}
+
 export function serviceCardTestId(href: string) {
   if (href === PERICIAS_URL) {
     return testIds.homeServicePericias;

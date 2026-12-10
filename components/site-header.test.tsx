@@ -1,7 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { usePathname } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
-import { PORTAL_URL, navLinks } from "@/lib/contact";
+import { PORTAL_URL } from "@/lib/contact";
+import { navLinks } from "@/lib/pages";
 import { navLinkTestId, testIds } from "@/lib/test-ids";
 
 jest.mock("next/navigation", () => ({

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { sendConsultation } from "@/app/contacto/actions";
 import ContactoPage, { metadata } from "@/app/contacto/page";
-import { EMAIL_URL, PHONE_2_URL, PHONE_URL, WHATSAPP_URL } from "@/lib/contact";
+import { EMAIL, PHONES, WHATSAPP } from "@/lib/contact";
 import { botFields, consultationTypes } from "@/lib/consultation";
 import { testIds } from "@/lib/test-ids";
 
@@ -45,11 +45,11 @@ describe("contacto", () => {
       "hidden",
     );
 
-    expect(screen.getByTestId(testIds.contactPhone)).toHaveAttribute("href", PHONE_URL);
-    expect(screen.getByTestId(testIds.contactPhone2)).toHaveAttribute("href", PHONE_2_URL);
-    expect(screen.getByTestId(testIds.contactWhatsapp)).toHaveAttribute("href", WHATSAPP_URL);
+    expect(screen.getByTestId(testIds.contactPhone)).toHaveAttribute("href", PHONES[0].url);
+    expect(screen.getByTestId(testIds.contactPhone2)).toHaveAttribute("href", PHONES[1].url);
+    expect(screen.getByTestId(testIds.contactWhatsapp)).toHaveAttribute("href", WHATSAPP.url);
     expect(screen.getByTestId(testIds.contactWhatsapp)).toHaveAttribute("target", "_blank");
-    expect(screen.getByTestId(testIds.contactEmail)).toHaveAttribute("href", EMAIL_URL);
+    expect(screen.getByTestId(testIds.contactEmail)).toHaveAttribute("href", EMAIL.url);
     expect(screen.getByTestId(testIds.contactDetails)).toHaveTextContent("Gascón 1622");
 
     expect(metadata).toMatchObject({

@@ -1,37 +1,33 @@
 import {
   ADDRESS,
   EMAIL,
-  EMAIL_URL,
   LINKEDIN_URL,
+  MAIN_PHONE,
   PERICIAS_URL,
-  PHONE_2_LABEL,
-  PHONE_2_URL,
-  PHONE_LABEL,
-  PHONE_URL,
+  PHONES,
   PORTAL_URL,
-  WHATSAPP_INFO_URL,
-  WHATSAPP_LABEL,
-  WHATSAPP_URL,
-  navLinks,
+  WHATSAPP,
 } from "@/lib/contact";
+import { navLinks } from "@/lib/pages";
 
 describe("contacto", () => {
-  it("expone teléfono, WhatsApp, portal y redes", () => {
-    expect(PHONE_URL).toBe("tel:+542234511812");
-    expect(PHONE_LABEL).toBe("0223 451 1812");
-    expect(PHONE_2_URL).toBe("tel:+542234519951");
-    expect(PHONE_2_LABEL).toBe("0223 451 9951");
-    expect(WHATSAPP_URL).toBe("https://wa.me/5492236028090");
-    expect(WHATSAPP_LABEL).toBe("+54 9 223 602-8090");
+  it("expone teléfonos, WhatsApp, portal y redes", () => {
+    expect(PHONES).toEqual([
+      { number: "+542234511812", label: "0223 451 1812", url: "tel:+542234511812" },
+      { number: "+542234519951", label: "0223 451 9951", url: "tel:+542234519951" },
+    ]);
+    expect(MAIN_PHONE).toBe(PHONES[0]);
+    expect(WHATSAPP.url).toBe("https://wa.me/5492236028090");
+    expect(WHATSAPP.label).toBe("+54 9 223 602-8090");
     expect(PORTAL_URL).toBe("https://enterprise.ppgascon.com:8001/login");
     expect(LINKEDIN_URL).toBe("https://www.linkedin.com/company/10782538/");
     expect(PERICIAS_URL).toBe("https://dralejandromarino.com/");
   });
 
   it("arma el WhatsApp del inicio con un mensaje sobre medicina laboral", () => {
-    const url = new URL(WHATSAPP_INFO_URL);
+    const url = new URL(WHATSAPP.infoUrl);
 
-    expect(url.origin + url.pathname).toBe(WHATSAPP_URL);
+    expect(url.origin + url.pathname).toBe(WHATSAPP.url);
     expect(url.searchParams.get("text")).toEqual(expect.stringContaining("medicina laboral"));
   });
 
@@ -45,8 +41,7 @@ describe("contacto", () => {
   });
 
   it("publica el correo y la dirección de la clínica", () => {
-    expect(EMAIL).toBe("info@ppgascon.com");
-    expect(EMAIL_URL).toBe("mailto:info@ppgascon.com");
+    expect(EMAIL).toEqual({ address: "info@ppgascon.com", url: "mailto:info@ppgascon.com" });
     expect(ADDRESS).toEqual({
       street: "Gascón 1622",
       city: "Mar del Plata",

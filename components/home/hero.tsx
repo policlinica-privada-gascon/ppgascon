@@ -1,7 +1,7 @@
 import { ButtonLink } from "@/components/button-link";
 import { ClinicPhoto } from "@/components/clinic-photo";
 import { Container } from "@/components/container";
-import { WHATSAPP_INFO_URL } from "@/lib/contact";
+import { WHATSAPP } from "@/lib/contact";
 import { trustSignals } from "@/lib/content";
 import { testIds } from "@/lib/test-ids";
 
@@ -35,7 +35,7 @@ export function Hero() {
             </p>
             <div className="flex flex-col items-start gap-4 nav:flex-row nav:items-center">
               <ButtonLink
-                href={WHATSAPP_INFO_URL}
+                href={WHATSAPP.infoUrl}
                 external
                 testId={testIds.homeSolicitarInformacion}
               >

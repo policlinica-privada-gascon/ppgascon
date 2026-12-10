@@ -1,7 +1,7 @@
 /** @jest-environment node */
 import { readFileSync } from "node:fs";
 import nodemailer from "nodemailer";
-import { SITE_NAME } from "@/lib/seo";
+import { SITE_NAME } from "@/lib/site";
 import { sendConsultationEmail } from "./send";
 
 jest.mock("nodemailer", () => ({

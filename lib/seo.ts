@@ -11,6 +11,7 @@ import {
 } from "@/lib/contact";
 import { pericias, servicePages } from "@/lib/content";
 import { routes } from "@/lib/routes";
+import { topicPages, type TopicPageContent } from "@/lib/topic-pages";
 import {
   absoluteUrl,
   SITE_DESCRIPTION,
@@ -75,12 +76,18 @@ export function webPageJsonLd({
   path,
   absolute = false,
   type = "WebPage",
+  parents = [],
+  dateModified,
 }: {
   title: string;
   description: string;
   path: string;
   absolute?: boolean;
-  type?: "WebPage" | "ContactPage";
+  type?: "WebPage" | "ContactPage" | "MedicalWebPage";
+  /** Páginas intermedias de la miga de pan, entre el inicio y esta. */
+  parents?: { path: string; title: string }[];
+  /** Última revisión del contenido (AAAA-MM-DD). */
+  dateModified?: string;
 }) {
   const url = absoluteUrl(path);
   const name = absolute ? title : `${title} · ${SITE_NAME}`;
@@ -93,29 +100,26 @@ export function webPageJsonLd({
     inLanguage: "es-AR",
     isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": CLINIC_ID },
+    ...(dateModified ? { dateModified, lastReviewed: dateModified } : {}),
   };
   const graph: Record<string, unknown>[] = [page];
 
   if (path !== routes.home) {
     const breadcrumbId = `${url}#breadcrumb`;
+    const trail = [
+      { name: "Inicio", item: SITE_URL },
+      ...parents.map((parent) => ({ name: parent.title, item: absoluteUrl(parent.path) })),
+      { name: title, item: url },
+    ];
     page.breadcrumb = { "@id": breadcrumbId };
     graph.push({
       "@type": "BreadcrumbList",
       "@id": breadcrumbId,
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Inicio",
-          item: SITE_URL,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: title,
-          item: url,
-        },
-      ],
+      itemListElement: trail.map((crumb, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        ...crumb,
+      })),
     });
   }
 
@@ -130,6 +134,85 @@ const areaServed = [
   { "@type": "AdministrativeArea", name: "Partido de General Pueyrredon" },
   { "@type": "State", name: "Provincia de Buenos Aires" },
 ];
+
+/** Identificador del servicio que describe una página temática. */
+function topicServiceId(page: TopicPageContent) {
+  return `${absoluteUrl(page.path)}#service`;
+}
+
+/** El servicio de una página temática, tal como lo ofrece la clínica. */
+function topicService(page: TopicPageContent) {
+  return {
+    "@type": "Service",
+    "@id": topicServiceId(page),
+    name: page.service.name,
+    serviceType: page.service.serviceType,
+    description: page.description,
+    url: absoluteUrl(page.path),
+    provider: { "@id": CLINIC_ID },
+    areaServed,
+  };
+}
+
+/**
+ * Datos estructurados de una página temática.
+ *
+ * Suma a la página y su miga de pan el servicio, con su público y el canal
+ * para pedirlo, y las preguntas frecuentes que la página muestra.
+ */
+export function topicPageJsonLd(page: TopicPageContent) {
+  const url = absoluteUrl(page.path);
+  const base = webPageJsonLd({
+    title: page.metadataTitle,
+    description: page.description,
+    path: page.path,
+    type: "MedicalWebPage",
+    parents: [page.parent],
+    dateModified: page.updatedAt,
+  });
+  const [webPage, ...rest] = base["@graph"];
+
+  return {
+    "@context": base["@context"],
+    "@graph": [
+      { ...webPage, mainEntity: { "@id": topicServiceId(page) } },
+      ...rest,
+      {
+        ...topicService(page),
+        audience: { "@type": "Audience", audienceType: page.service.audience },
+        availableChannel: {
+          "@type": "ServiceChannel",
+          serviceUrl: url,
+          servicePhone: {
+            "@type": "ContactPoint",
+            telephone: MAIN_PHONE.number,
+            contactType: "customer service",
+            availableLanguage: "es",
+          },
+          serviceLocation: { "@id": CLINIC_ID },
+        },
+        hoursAvailable: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: OPENING_HOURS.days,
+          opens: OPENING_HOURS.opens,
+          closes: OPENING_HOURS.closes,
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        url,
+        inLanguage: "es-AR",
+        isPartOf: { "@id": `${url}#webpage` },
+        mainEntity: page.faq.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: { "@type": "Answer", text: item.answer },
+        })),
+      },
+    ],
+  };
+}
 
 export const clinicJsonLd = {
   "@context": "https://schema.org",
@@ -185,6 +268,8 @@ export const clinicJsonLd = {
         "Exámenes preocupacionales",
         "Control de ausentismo",
         "Accidentes de trabajo y ART",
+        "Accidentes in itinere",
+        "Ley de Riesgos del Trabajo",
         "Urgencia médica ambulatoria",
         "Chequeos médicos",
         "Pericias médicas",
@@ -201,6 +286,10 @@ export const clinicJsonLd = {
             provider: { "@id": CLINIC_ID },
             areaServed,
           },
+        })),
+        ...Object.values(topicPages).map((page) => ({
+          "@type": "Offer",
+          itemOffered: topicService(page),
         })),
         {
           "@type": "Offer",

@@ -1,5 +1,6 @@
 import { PERICIAS_URL } from "@/lib/contact";
 import { routes } from "@/lib/routes";
+import { topicPages, type TopicPageContent } from "@/lib/topic-pages";
 
 export const ART_NOTE =
   "El programa complementa la cobertura de la ART y no la reemplaza. Las prestaciones extraordinarias y los servicios no incluidos se presupuestan por separado.";
@@ -45,8 +46,16 @@ export type ServicePageContent = {
   groups: { number: string; title: string; text: string }[];
   items: { left: string[]; right: string[] };
   note?: string;
+  /** Páginas temáticas que amplían este servicio. */
+  related?: RelatedLink[];
   closing: string;
 };
+
+export type RelatedLink = { href: string; title: string; text: string };
+
+function relatedTo(page: TopicPageContent): RelatedLink {
+  return { href: page.path, title: page.shortTitle, text: page.summary };
+}
 
 export type ServiceKey = "laboral" | "urgencia" | "examenes";
 
@@ -110,6 +119,7 @@ export const servicePages: Record<ServiceKey, ServicePageContent> = {
       ],
     },
     note: ART_NOTE,
+    related: [relatedTo(topicPages.preocupacionales), relatedTo(topicPages.art)],
     closing: "Solicitar información sobre medicina laboral",
   },
   urgencia: {
@@ -165,11 +175,12 @@ export const servicePages: Record<ServiceKey, ServicePageContent> = {
       ],
     },
     note: "La atención de urgencia es ambulatoria.",
+    related: [relatedTo(topicPages.art)],
     closing: "Solicitar información sobre urgencia",
   },
   examenes: {
     path: routes.examenes,
-    navLabel: "Exámenes",
+    navLabel: "Chequeos",
     summary:
       "Ejecutivos, personal de empresas, particulares, deportistas, adultos, jóvenes y adultos mayores.",
     metadataTitle: "Chequeos médicos personales",
@@ -218,6 +229,7 @@ export const servicePages: Record<ServiceKey, ServicePageContent> = {
         "Estudios complementarios.",
       ],
     },
+    related: [relatedTo(topicPages.preocupacionales)],
     closing: "Solicitar un chequeo",
   },
 };
@@ -238,12 +250,22 @@ export type ServiceCard = {
   external?: boolean;
 };
 
-/** Fichas del inicio: una por página de servicio y, al final, las pericias. */
+function pageCard(page: ServicePageContent) {
+  return { title: page.title, detail: page.summary, href: page.path };
+}
+
+function topicCard(page: TopicPageContent) {
+  return { title: page.shortTitle, detail: page.summary, href: page.path };
+}
+
+/**
+ * Fichas del inicio: medicina laboral seguida de sus páginas temáticas, los
+ * demás servicios y, al final, las pericias.
+ */
 export const serviceCards: ServiceCard[] = [
-  ...Object.values(servicePages).map((page) => ({
-    title: page.title,
-    detail: page.summary,
-    href: page.path,
-  })),
+  pageCard(servicePages.laboral),
+  ...Object.values(topicPages).map(topicCard),
+  pageCard(servicePages.urgencia),
+  pageCard(servicePages.examenes),
   { title: pericias.title, detail: pericias.description, href: pericias.url, external: true },
 ].map((card, index) => ({ ...card, number: String(index + 1).padStart(2, "0") }));

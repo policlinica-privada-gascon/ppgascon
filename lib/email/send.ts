@@ -81,7 +81,7 @@ export async function sendConsultationEmail(input: Consultation) {
     from: { name: SITE_NAME, address: user },
     to,
     replyTo: input.email,
-    subject: `Consulta de ${subjectName} — ${SITE_HOST}`,
+    subject: `${input.quote ? "Cotización de preocupacionales" : "Consulta"} de ${subjectName} — ${SITE_HOST}`,
     html: buildConsultationHtml(input, mark ? `cid:${markCid}` : undefined),
     text: buildConsultationText(input),
     attachments: mark

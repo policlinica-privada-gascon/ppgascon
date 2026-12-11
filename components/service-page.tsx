@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ButtonLink } from "@/components/button-link";
 import { CheckList } from "@/components/check-list";
 import { ClinicPhoto } from "@/components/clinic-photo";
@@ -128,6 +129,34 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
         </div>
         </Container>
       </section>
+
+      {page.related?.length ? (
+        <section data-testid={testIds.serviceRelacionados}>
+          <Container className="py-6">
+            <p className="text-xs font-bold tracking-[0.18em] text-brand">MÁS INFORMACIÓN</p>
+            <ul className="mt-6 grid gap-4 nav:grid-cols-2">
+              {page.related.map((link) => (
+                <li
+                  key={link.href}
+                  className="flex flex-col gap-2 rounded-card border border-line bg-white px-[25px] py-[25px]"
+                >
+                  <h2 className="font-display text-[21px] leading-[1.25] font-semibold tracking-[-0.02em] text-ink">
+                    {link.title}
+                  </h2>
+                  <p className="text-sm leading-[1.65] text-ink-soft">{link.text}</p>
+                  <Link
+                    href={link.href}
+                    className="text-link mt-1 text-sm leading-[1.4] font-bold text-brand"
+                  >
+                    Más información
+                    <span className="sr-only">: {link.title}</span> →
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      ) : null}
 
       <section data-testid={testIds.serviceCierre}>
         <Container className="flex flex-col gap-5 py-7 min-[1280px]:flex-row min-[1280px]:items-center min-[1280px]:justify-between min-[1280px]:gap-8 min-[1280px]:py-12">

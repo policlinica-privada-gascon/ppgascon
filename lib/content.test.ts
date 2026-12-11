@@ -3,6 +3,7 @@ import path from "node:path";
 import { PERICIAS_URL } from "@/lib/contact";
 import { navLinks } from "@/lib/pages";
 import { serviceCards, servicePages } from "@/lib/content";
+import { topicPages } from "@/lib/topic-pages";
 
 function assetExists(src: string) {
   return existsSync(path.join(process.cwd(), "public", src.replace(/^\//, "")));
@@ -13,6 +14,7 @@ describe("contenido", () => {
     const paths = Object.values(servicePages)
       .map((page) => page.path)
       .sort();
+    const topicPaths = Object.values(topicPages).map((page) => page.path);
 
     expect(
       navLinks
@@ -25,7 +27,11 @@ describe("contenido", () => {
         .filter((card) => !card.external)
         .map((card) => card.href)
         .sort(),
-    ).toEqual(paths);
+    ).toEqual([...paths, ...topicPaths].sort());
+    // Las páginas temáticas dependen de medicina laboral y no van en la navegación.
+    for (const path of topicPaths) {
+      expect(navLinks.map((link) => link.href)).not.toContain(path);
+    }
     expect(serviceCards.filter((card) => card.external)).toEqual([
       expect.objectContaining({ href: PERICIAS_URL, external: true }),
     ]);
@@ -43,5 +49,33 @@ describe("contenido", () => {
       expect(assetExists(page.hero.src)).toBe(true);
       expect(assetExists(page.detail.src)).toBe(true);
     }
+  });
+
+  it("completa cada página temática y enlaza páginas existentes", () => {
+    const known = [
+      ...Object.values(servicePages).map((page) => page.path),
+      ...Object.values(topicPages).map((page) => page.path),
+    ];
+
+    for (const page of Object.values(topicPages)) {
+      expect(page.description.length).toBeLessThanOrEqual(200);
+      expect(page.metadataTitle.length).toBeLessThanOrEqual(60);
+      expect(page.highlights.items).toHaveLength(3);
+      expect(page.steps.items.length).toBeGreaterThan(0);
+      expect(page.faq.length).toBeGreaterThan(0);
+      expect(page.updatedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(known).toContain(page.parent.path);
+      expect(assetExists(page.hero.src)).toBe(true);
+    }
+
+    for (const page of Object.values(servicePages)) {
+      for (const link of page.related ?? []) {
+        expect(known).toContain(link.href);
+      }
+    }
+    expect(servicePages.laboral.related?.map((link) => link.href)).toEqual([
+      topicPages.preocupacionales.path,
+      topicPages.art.path,
+    ]);
   });
 });

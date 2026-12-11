@@ -130,4 +130,15 @@ describe("páginas de servicio", () => {
       ]),
     );
   });
+
+  it("enlaza desde medicina laboral las páginas de preocupacionales y ART", () => {
+    render(<MedicinaLaboralPage />);
+
+    const related = screen.getByTestId(testIds.serviceRelacionados);
+    expect(
+      within(related)
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href")),
+    ).toEqual(["/examenes-preocupacionales", "/accidentes-de-trabajo-art"]);
+  });
 });

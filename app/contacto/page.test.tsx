@@ -108,4 +108,22 @@ describe("contacto", () => {
     );
     expect(screen.getByTestId(testIds.contactSubmit)).toHaveTextContent("Enviar consulta");
   });
+
+  it("muestra los datos de la cotización al elegir preocupacionales", () => {
+    render(<ContactoPage />);
+    const form = screen.getByTestId(testIds.contactForm);
+
+    expect(within(form).queryByTestId("contact-quote-fields")).not.toBeInTheDocument();
+
+    fireEvent.change(within(form).getByLabelText(/Tipo de consulta/), {
+      target: { value: "preocupacionales" },
+    });
+
+    expect(within(form).getByTestId("contact-quote-fields")).toBeInTheDocument();
+    expect(within(form).getByLabelText(/Empresa/)).toBeRequired();
+    expect(within(form).getByLabelText("Puesto a cubrir")).toBeRequired();
+    expect(within(form).getByLabelText("Cantidad de postulantes")).toBeRequired();
+    expect(within(form).getByLabelText(/Fecha estimada de ingreso/)).not.toBeRequired();
+    expect(screen.getByTestId(testIds.contactSubmit)).toHaveTextContent("Solicitar cotización");
+  });
 });

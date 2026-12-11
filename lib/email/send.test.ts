@@ -122,6 +122,20 @@ describe("sendConsultationEmail", () => {
     });
   });
 
+  it("identifica en el asunto una cotización de preocupacionales", async () => {
+    setEnv();
+
+    await sendConsultationEmail({
+      ...consultation,
+      consultationType: "preocupacionales",
+      quote: { position: "Operario", applicants: 5 },
+    });
+
+    expect(sendMail.mock.calls[0][0].subject).toBe(
+      "Cotización de preocupacionales de Ana López — ppgascon.com",
+    );
+  });
+
   it("arma el correo sin adjunto cuando el isotipo no se puede leer", async () => {
     setEnv();
     readFile.mockImplementation(() => {

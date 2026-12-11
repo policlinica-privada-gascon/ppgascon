@@ -6,7 +6,11 @@
  * datos de quien consulta pasan por el saneado de `plain-text`.
  */
 import { ADDRESS, MAIN_PHONE } from "@/lib/contact";
-import { consultationTypeLabel, type Consultation } from "@/lib/consultation";
+import {
+  consultationTypeLabel,
+  type Consultation,
+  type PreemploymentQuote,
+} from "@/lib/consultation";
 import { SITE_HOST, SITE_NAME, SITE_URL } from "@/lib/site";
 import { escapeHtml, textToHtml, toPlainText } from "./plain-text";
 
@@ -48,6 +52,7 @@ export function buildConsultationHtml(input: Consultation, markSrc?: string) {
       `<a href="${escapeHtml(mailto)}" style="color:${colors.brand};text-decoration:underline;">${textToHtml(input.email)}</a>`,
     ),
     typeLabel ? field("Tipo de consulta", escapeHtml(typeLabel)) : "",
+    ...quoteLines(input.quote).map(([label, value]) => field(label, textToHtml(value))),
     field("Mensaje", textToHtml(input.message)),
   ].join("");
 
@@ -123,6 +128,9 @@ export function buildConsultationText(input: Consultation) {
   if (input.company) lines.push(`Empresa: ${toPlainText(input.company).trim()}`);
   lines.push(`Correo electrónico: ${toPlainText(input.email).trim()}`);
   if (typeLabel) lines.push(`Tipo de consulta: ${typeLabel}`);
+  for (const [label, value] of quoteLines(input.quote)) {
+    lines.push(`${label}: ${toPlainText(value).trim()}`);
+  }
 
   lines.push(
     "",
@@ -133,6 +141,25 @@ export function buildConsultationText(input: Consultation) {
   );
 
   return lines.join("\n");
+}
+
+/** Fecha AAAA-MM-DD como DD/MM/AAAA, la forma habitual en Argentina. */
+function formatDate(date: string) {
+  const [year, month, day] = date.split("-");
+  return `${day}/${month}/${year}`;
+}
+
+/** Filas de la cotización de preocupacionales, como pares de etiqueta y valor. */
+function quoteLines(quote: PreemploymentQuote | undefined): [string, string][] {
+  if (!quote) return [];
+
+  return [
+    ["Puesto", quote.position],
+    ["Cantidad de postulantes", String(quote.applicants)],
+    ...(quote.startDate
+      ? ([["Fecha estimada de ingreso", formatDate(quote.startDate)]] as [string, string][])
+      : []),
+  ];
 }
 
 /** Una etiqueta en verde y, debajo, el valor ya preparado como HTML. */

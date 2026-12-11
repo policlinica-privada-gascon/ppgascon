@@ -17,12 +17,42 @@ import {
 } from "@/lib/contact";
 import { ART_NOTE, pericias, programItems, programSummary, servicePages } from "@/lib/content";
 import { routes } from "@/lib/routes";
+import { topicPages, type TopicPageContent } from "@/lib/topic-pages";
 import { absoluteUrl, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+
+/**
+ * Sección de una página temática: el circuito, los requisitos y las
+ * preguntas frecuentes, tal como los muestra la página.
+ */
+function topicSection(page: TopicPageContent) {
+  return [
+    `### ${page.shortTitle}`,
+    "",
+    `${page.description} Más información: ${absoluteUrl(page.path)}`,
+    "",
+    `#### ${page.steps.title}`,
+    "",
+    ...(page.steps.intro ? [page.steps.intro, ""] : []),
+    ...page.steps.items.map((step, index) => `${index + 1}. ${step.title}: ${step.text}`),
+    "",
+    ...(page.steps.note ? [page.steps.note, ""] : []),
+    `#### ${page.requirements.title}`,
+    "",
+    ...[...page.requirements.items.left, ...page.requirements.items.right].map(
+      (item) => `- ${item}`,
+    ),
+    "",
+    "#### Preguntas frecuentes",
+    "",
+    ...page.faq.flatMap((item) => [`- ${item.question}`, `  ${item.answer}`]),
+  ].join("\n");
+}
 
 /** Arma el documento completo, con un salto de línea final. */
 export function buildLlmsTxt() {
   const contactUrl = absoluteUrl(routes.contacto);
   const services = Object.values(servicePages);
+  const topics = Object.values(topicPages);
 
   const serviceSections = services.map((page) =>
     [
@@ -39,11 +69,12 @@ export function buildLlmsTxt() {
     "",
     `> ${SITE_DESCRIPTION} Clínica privada en ${ADDRESS.street}, ${ADDRESS.city}, provincia de ${ADDRESS.region}, Argentina.`,
     "",
-    "La Policlínica Privada Gascón (PPG) acompaña a Recursos Humanos y Dirección de empresas con medicina laboral, control de ausentismo y asesoría médico-legal. También atiende urgencias médicas ambulatorias, sin internación, y realiza chequeos médicos personales.",
+    "La Policlínica Privada Gascón (PPG) acompaña a Recursos Humanos y Dirección de empresas con medicina laboral, control de ausentismo y asesoría médico-legal. Realiza exámenes preocupacionales para empresas y atiende de forma ambulatoria accidentes de trabajo derivados por ART. También atiende urgencias médicas ambulatorias, sin internación, y realiza chequeos médicos personales.",
     "",
     "## Servicios",
     "",
     ...serviceSections.flatMap((section) => [section, ""]),
+    ...topics.flatMap((page) => [topicSection(page), ""]),
     `### ${pericias.title}`,
     "",
     `${pericias.description.replace(/\.$/, "")}, a cargo del Dr. Alejandro Marino: ${pericias.url}`,
@@ -73,6 +104,9 @@ export function buildLlmsTxt() {
     `- [Inicio](${SITE_URL}): presentación, servicios, programa para empresas y cobertura`,
     ...services.map(
       (page) => `- [${page.title}](${absoluteUrl(page.path)}): ${page.lede}`,
+    ),
+    ...topics.map(
+      (page) => `- [${page.title}](${absoluteUrl(page.path)}): ${page.summary}`,
     ),
     `- [Contacto](${contactUrl}): formulario de consulta, teléfono, WhatsApp y correo`,
   ];

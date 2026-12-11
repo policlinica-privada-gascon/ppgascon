@@ -35,7 +35,7 @@ describe("contacto", () => {
     expect(navLinks).toEqual([
       { href: "/medicina-laboral", label: "Medicina laboral" },
       { href: "/urgencia-medica-ambulatoria", label: "Urgencia médica ambulatoria" },
-      { href: "/examenes", label: "Exámenes" },
+      { href: "/examenes", label: "Chequeos" },
       { href: "/contacto", label: "Contacto" },
     ]);
   });

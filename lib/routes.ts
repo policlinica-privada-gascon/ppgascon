@@ -8,6 +8,8 @@
 export const routes = {
   home: "/",
   medicinaLaboral: "/medicina-laboral",
+  preocupacionales: "/examenes-preocupacionales",
+  art: "/accidentes-de-trabajo-art",
   urgencia: "/urgencia-medica-ambulatoria",
   examenes: "/examenes",
   contacto: "/contacto",

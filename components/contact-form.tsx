@@ -6,14 +6,16 @@
  * Corre en el navegador para mostrar el envío en curso y los errores de cada
  * campo. La validación y el correo los resuelve `sendConsultation`.
  */
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { sendConsultation } from "@/app/contacto/actions";
 import {
   botFields,
   consultationLimits,
   consultationTypes,
   initialConsultationState,
+  QUOTE_TYPE,
   type ConsultationFieldErrors,
+  type ConsultationType,
 } from "@/lib/consultation";
 import { testIds } from "@/lib/test-ids";
 
@@ -53,15 +55,20 @@ function invalidProps(field: keyof ConsultationFieldErrors, errors: Consultation
  * Campos de la consulta y el resultado del envío.
  *
  * `noValidate` deja la revisión a la acción de servidor, que devuelve un
- * mensaje por campo. Empresa y tipo de consulta pueden quedar vacíos.
+ * mensaje por campo. Empresa y tipo de consulta pueden quedar vacíos, salvo
+ * en la cotización de preocupacionales, que además pide puesto, cantidad de
+ * postulantes y fecha estimada. `defaultType` deja elegido un tipo.
  */
-export function ContactForm() {
+export function ContactForm({ defaultType }: { defaultType?: ConsultationType } = {}) {
   const [state, formAction, pending] = useActionState(
     sendConsultation,
     initialConsultationState,
   );
+  const [type, setType] = useState<string>(defaultType ?? "");
   const startedAtRef = useRef<HTMLInputElement>(null);
   const errors = state.fieldErrors;
+  const isQuote = type === QUOTE_TYPE;
+  const optional = <span className="font-normal text-ink-muted">(opcional)</span>;
 
   // Marca cuándo el formulario quedó listo en el navegador. Se guarda como
   // valor por defecto para que sobreviva al reinicio del form tras un envío.
@@ -114,7 +121,7 @@ export function ContactForm() {
 
         <div>
           <label htmlFor="company" className={labelClass}>
-            Empresa <span className="font-normal text-ink-muted">(opcional)</span>
+            Empresa {isQuote ? null : optional}
           </label>
           <input
             id="company"
@@ -122,6 +129,7 @@ export function ContactForm() {
             data-testid="contact-company"
             type="text"
             autoComplete="organization"
+            required={isQuote}
             maxLength={consultationLimits.company}
             className={fieldClass}
             {...invalidProps("company", errors)}
@@ -152,13 +160,14 @@ export function ContactForm() {
         {/* Opcional. "Sin indicar" envía un valor vacío y la acción lo acepta. */}
         <div>
           <label htmlFor="consultationType" className={labelClass}>
-            Tipo de consulta <span className="font-normal text-ink-muted">(opcional)</span>
+            Tipo de consulta {optional}
           </label>
           <select
             id="consultationType"
             name="consultationType"
             data-testid="contact-type"
-            defaultValue=""
+            value={type}
+            onChange={(event) => setType(event.target.value)}
             className={fieldClass}
             {...invalidProps("consultationType", errors)}
           >
@@ -173,6 +182,62 @@ export function ContactForm() {
         </div>
       </div>
 
+      {isQuote ? (
+        <div className="grid items-end gap-5 nav:grid-cols-3" data-testid="contact-quote-fields">
+          <div>
+            <label htmlFor="position" className={labelClass}>
+              Puesto a cubrir
+            </label>
+            <input
+              id="position"
+              name="position"
+              data-testid="contact-position"
+              type="text"
+              required
+              maxLength={consultationLimits.position}
+              className={fieldClass}
+              {...invalidProps("position", errors)}
+            />
+            <FieldError field="position" errors={errors} />
+          </div>
+
+          <div>
+            <label htmlFor="applicants" className={labelClass}>
+              Cantidad de postulantes
+            </label>
+            <input
+              id="applicants"
+              name="applicants"
+              data-testid="contact-applicants"
+              type="number"
+              inputMode="numeric"
+              required
+              min={1}
+              max={consultationLimits.applicants}
+              step={1}
+              className={fieldClass}
+              {...invalidProps("applicants", errors)}
+            />
+            <FieldError field="applicants" errors={errors} />
+          </div>
+
+          <div>
+            <label htmlFor="startDate" className={labelClass}>
+              Fecha estimada de ingreso {optional}
+            </label>
+            <input
+              id="startDate"
+              name="startDate"
+              data-testid="contact-start-date"
+              type="date"
+              className={fieldClass}
+              {...invalidProps("startDate", errors)}
+            />
+            <FieldError field="startDate" errors={errors} />
+          </div>
+        </div>
+      ) : null}
+
       <div>
         <label htmlFor="message" className={labelClass}>
           Mensaje
@@ -184,7 +249,11 @@ export function ContactForm() {
           required
           rows={6}
           maxLength={consultationLimits.message}
-          placeholder="Cuéntenos qué necesita: servicio, cantidad de personas o empresa, y el mejor horario para responderle."
+          placeholder={
+            isQuote
+              ? "Actividad de la empresa, tareas del puesto y cualquier dato útil para la cotización."
+              : "Cuéntenos qué necesita: servicio, cantidad de personas o empresa, y el mejor horario para responderle."
+          }
           className={`${fieldClass} min-h-36 resize-y`}
           {...invalidProps("message", errors)}
         />
@@ -218,7 +287,7 @@ export function ContactForm() {
           disabled={pending}
           className="btn-primary inline-flex cursor-pointer items-center rounded-button px-5 py-[14px] font-sans text-sm leading-none font-bold text-white disabled:cursor-wait disabled:opacity-60"
         >
-          {pending ? "Enviando…" : "Enviar consulta"}
+          {pending ? "Enviando…" : isQuote ? "Solicitar cotización" : "Enviar consulta"}
         </button>
       </div>
     </form>

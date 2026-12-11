@@ -209,4 +209,97 @@ describe("sendConsultation", () => {
     });
     expect(result.message).not.toContain("smtp secret");
   });
+
+  describe("cotización de preocupacionales", () => {
+    const quote = {
+      ...valid,
+      consultationType: "preocupacionales",
+      position: " Operario de planta ",
+      applicants: "12",
+      startDate: "2027-02-01",
+    };
+
+    it("envía los datos de la cotización", async () => {
+      const result = await sendConsultation(initialConsultationState, formData(quote));
+
+      expect(result).toEqual(sent);
+      expect(send).toHaveBeenCalledWith({
+        name: valid.name,
+        company: valid.company,
+        email: valid.email,
+        message: valid.message,
+        consultationType: "preocupacionales",
+        quote: { position: "Operario de planta", applicants: 12, startDate: "2027-02-01" },
+      });
+    });
+
+    it("acepta la cotización sin fecha estimada", async () => {
+      await sendConsultation(initialConsultationState, formData({ ...quote, startDate: "" }));
+
+      expect(send).toHaveBeenCalledWith(
+        expect.objectContaining({
+          quote: { position: "Operario de planta", applicants: 12, startDate: undefined },
+        }),
+      );
+    });
+
+    it("pide empresa, puesto y cantidad de postulantes", async () => {
+      const result = await sendConsultation(
+        initialConsultationState,
+        formData({ ...quote, company: "", position: "", applicants: "" }),
+      );
+
+      expect(result.fieldErrors).toEqual({
+        company: "Indique la empresa que solicita la cotización.",
+        position: "Indique el puesto a cubrir.",
+        applicants: "Indique la cantidad de postulantes, de 1 a 1000.",
+      });
+      expect(send).not.toHaveBeenCalled();
+    });
+
+    it.each(["0", "1001", "2.5", "-3", "doce"])(
+      "rechaza %s postulantes",
+      async (applicants) => {
+        const result = await sendConsultation(
+          initialConsultationState,
+          formData({ ...quote, applicants }),
+        );
+
+        expect(result.fieldErrors.applicants).toBe(
+          "Indique la cantidad de postulantes, de 1 a 1000.",
+        );
+        expect(send).not.toHaveBeenCalled();
+      },
+    );
+
+    it.each(["2027-02-30", "01/02/2027", "mañana"])("rechaza la fecha %s", async (startDate) => {
+      const result = await sendConsultation(
+        initialConsultationState,
+        formData({ ...quote, startDate }),
+      );
+
+      expect(result.fieldErrors.startDate).toBe("Ingrese una fecha válida.");
+      expect(send).not.toHaveBeenCalled();
+    });
+
+    it("marca un puesto que supera el límite", async () => {
+      const result = await sendConsultation(
+        initialConsultationState,
+        formData({ ...quote, position: "P".repeat(consultationLimits.position + 1) }),
+      );
+
+      expect(result.fieldErrors.position).toBe("El puesto es demasiado largo.");
+    });
+
+    it("ignora los campos de cotización con otro tipo de consulta", async () => {
+      await sendConsultation(
+        initialConsultationState,
+        formData({ ...quote, consultationType: "medicina-laboral", applicants: "doce" }),
+      );
+
+      expect(send).toHaveBeenCalledWith(
+        expect.not.objectContaining({ quote: expect.anything() }),
+      );
+    });
+  });
 });

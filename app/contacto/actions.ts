@@ -10,7 +10,9 @@
 import {
   consultationLimits,
   consultationTypes,
+  QUOTE_TYPE,
   type ConsultationState,
+  type PreemploymentQuote,
   type ConsultationType,
 } from "@/lib/consultation";
 import { looksAutomated } from "@/lib/email/bot-check";
@@ -36,6 +38,18 @@ function isConsultationType(value: string): value is ConsultationType {
   return consultationTypes.some((item) => item.value === value);
 }
 
+/** Entero positivo escrito solo con dígitos. Devuelve `NaN` si no lo es. */
+function parseCount(value: string) {
+  return /^\d+$/.test(value) ? Number(value) : Number.NaN;
+}
+
+/** Fecha AAAA-MM-DD que existe en el calendario. */
+function isCalendarDate(value: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
+}
+
 /** Confirmación de envío. La reciben tanto una consulta real como un bot. */
 function sentState(): ConsultationState {
   return {
@@ -50,6 +64,8 @@ function sentState(): ConsultationState {
  *
  * El estado anterior no se reutiliza: cada llamada arma una respuesta nueva.
  * Nombre, correo y mensaje son obligatorios; empresa y tipo, opcionales.
+ * La cotización de preocupacionales además pide empresa, puesto y cantidad
+ * de postulantes.
  */
 export async function sendConsultation(
   _previous: ConsultationState,
@@ -102,6 +118,36 @@ export async function sendConsultation(
     }
   }
 
+  // La cotización de preocupacionales pide empresa, puesto y postulantes; la
+  // fecha es opcional. Con otro tipo, estos campos no se leen.
+  let quote: PreemploymentQuote | undefined;
+
+  if (consultationType === QUOTE_TYPE) {
+    const position = clean(formData.get("position"));
+    const applicants = parseCount(clean(formData.get("applicants")));
+    const startDate = clean(formData.get("startDate"));
+
+    if (!company && !fieldErrors.company) {
+      fieldErrors.company = "Indique la empresa que solicita la cotización.";
+    }
+
+    if (!position || position.length > consultationLimits.position) {
+      fieldErrors.position = position
+        ? "El puesto es demasiado largo."
+        : "Indique el puesto a cubrir.";
+    }
+
+    if (!Number.isInteger(applicants) || applicants < 1 || applicants > consultationLimits.applicants) {
+      fieldErrors.applicants = `Indique la cantidad de postulantes, de 1 a ${consultationLimits.applicants}.`;
+    }
+
+    if (startDate && !isCalendarDate(startDate)) {
+      fieldErrors.startDate = "Ingrese una fecha válida.";
+    }
+
+    quote = { position, applicants, startDate: startDate || undefined };
+  }
+
   if (Object.keys(fieldErrors).length > 0) {
     return {
       status: "error",
@@ -127,6 +173,7 @@ export async function sendConsultation(
       email,
       message,
       consultationType,
+      ...(quote ? { quote } : {}),
     });
   } catch {
     // El mensaje al visitante no incluye el detalle del fallo del correo.

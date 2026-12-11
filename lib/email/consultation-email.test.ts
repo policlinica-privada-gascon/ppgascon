@@ -64,4 +64,33 @@ describe("buildConsultationHtml", () => {
 
     expect(html).toContain('src="https://cdn.example/mark.png?a=1&amp;b=&quot;x&quot;"');
   });
+
+describe("cotización de preocupacionales", () => {
+  const quote = {
+    ...consultation,
+    company: "Pesquera del Sur",
+    consultationType: "preocupacionales" as const,
+    quote: { position: "Operario <planta>", applicants: 12, startDate: "2027-02-01" },
+  };
+
+  it("suma puesto, postulantes y fecha al texto plano", () => {
+    const text = buildConsultationText(quote);
+
+    expect(text).toContain("Tipo de consulta: Cotizar exámenes preocupacionales");
+    expect(text).toContain("Puesto: Operario <planta>");
+    expect(text).toContain("Cantidad de postulantes: 12");
+    expect(text).toContain("Fecha estimada de ingreso: 01/02/2027");
+  });
+
+  it("escapa los datos de la cotización en el HTML y omite la fecha si falta", () => {
+    const html = buildConsultationHtml({
+      ...quote,
+      quote: { position: "Operario <planta>", applicants: 3 },
+    });
+
+    expect(html).toContain("Operario &lt;planta&gt;");
+    expect(html).toContain("Cantidad de postulantes");
+    expect(html).not.toContain("Fecha estimada de ingreso");
+  });
+});
 });

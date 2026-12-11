@@ -5,6 +5,7 @@ import sitemap from "@/app/sitemap";
 import { EMAIL, GOOGLE_MAPS_URL, LINKEDIN_URL, PERICIAS_URL, PHONES } from "@/lib/contact";
 import { buildLlmsTxt } from "@/lib/llms";
 import { servicePages } from "@/lib/content";
+import { topicPages } from "@/lib/topic-pages";
 import { clinicJsonLd, rootMetadata } from "@/lib/seo";
 import { absoluteUrl, SITE_URL } from "@/lib/site";
 
@@ -47,6 +48,15 @@ describe("seo", () => {
           }),
         }),
       ),
+      ...Object.values(topicPages).map((page) =>
+        expect.objectContaining({
+          itemOffered: expect.objectContaining({
+            "@id": `${absoluteUrl(page.path)}#service`,
+            name: page.service.name,
+            url: absoluteUrl(page.path),
+          }),
+        }),
+      ),
       expect.objectContaining({
         itemOffered: expect.objectContaining({
           name: "Pericias médicas",
@@ -71,8 +81,21 @@ describe("seo", () => {
     expect(sitemap().map((entry) => entry.url)).toEqual([
       SITE_URL,
       ...Object.values(servicePages).map((page) => absoluteUrl(page.path)),
+      `${SITE_URL}/examenes-preocupacionales`,
+      `${SITE_URL}/accidentes-de-trabajo-art`,
       `${SITE_URL}/contacto`,
     ]);
+    expect(sitemap()).toEqual(
+      expect.arrayContaining(
+        Object.values(topicPages).map((page) =>
+          expect.objectContaining({
+            url: absoluteUrl(page.path),
+            lastModified: page.updatedAt,
+            priority: 0.8,
+          }),
+        ),
+      ),
+    );
     expect(robots()).toEqual({
       rules: { userAgent: "*", allow: "/" },
       sitemap: `${SITE_URL}/sitemap.xml`,
@@ -93,6 +116,14 @@ describe("seo", () => {
     expect(text).toContain(PHONES[1].label);
     expect(text).toContain("Lunes a viernes de 8:30 a 14 h");
     expect(text).toContain(`${SITE_URL}/contacto`);
+    for (const page of Object.values(topicPages)) {
+      expect(text).toContain(`### ${page.shortTitle}`);
+      expect(text).toContain(absoluteUrl(page.path));
+      expect(text).toContain(page.steps.items[0].text);
+      expect(text).toContain(page.faq[0].question);
+      expect(text).toContain(page.faq[0].answer);
+    }
+    expect(text).not.toContain("Última actualización");
     expect(text.endsWith("\n")).toBe(true);
   });
 

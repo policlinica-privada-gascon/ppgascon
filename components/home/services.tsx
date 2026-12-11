@@ -17,7 +17,7 @@ export function Services() {
           Prestaciones permanentes y puntuales para empresas, estudios jurídicos y
           particulares.
         </p>
-        <ul className="mt-6 grid gap-3 nav:mt-6 nav:grid-cols-4 nav:gap-4">
+        <ul className="mt-6 grid gap-3 nav:mt-6 nav:grid-cols-3 nav:gap-4">
           {serviceCards.map((card) => (
             <li key={card.number} className="service-card">
               <article className="flex h-full min-h-[221px] flex-col gap-2.5 rounded-card border border-line bg-white px-6 py-7 shadow-[0_18px_50px_rgba(24,61,50,0.13)] nav:min-h-[286px]">

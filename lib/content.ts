@@ -68,7 +68,7 @@ export const servicePages: Record<ServiceKey, ServicePageContent> = {
       "Accidentes de trabajo, siniestros de ART y exámenes médicos. Ausentismo, juntas y medicina legal para la empresa.",
     metadataTitle: "Medicina laboral, industrial y comercial",
     description:
-      "Exámenes preocupacionales y periódicos, control de ausentismo, ART y medicina legal para empresas en Mar del Plata. El programa complementa la cobertura de la ART y no la reemplaza.",
+      "Exámenes preocupacionales y periódicos, control de ausentismo, ART y medicina legal para empresas en Mar del Plata. Complementa la cobertura de la ART.",
     eyebrow: "MEDICINA LABORAL",
     title: "Medicina laboral, industrial y comercial",
     lede: "Accidentes de trabajo, exámenes, control de ausentismo y medicina legal para la empresa.",

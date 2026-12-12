@@ -22,7 +22,7 @@ import {
 
 export const HOME_TITLE = `${SITE_NAME} | Medicina laboral en Mar del Plata`;
 export const HOME_DESCRIPTION =
-  "Medicina laboral, exámenes preocupacionales, control de ausentismo, urgencia médica ambulatoria y chequeos en Mar del Plata. Asesoría médico-legal para empresas desde 1978.";
+  "Medicina laboral, exámenes preocupacionales, ausentismo, urgencia ambulatoria y chequeos en Mar del Plata. Asesoría médico-legal para empresas desde 1978.";
 
 const CLINIC_ID = `${SITE_URL}/#clinic`;
 const WEBSITE_ID = `${SITE_URL}/#website`;

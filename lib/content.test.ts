@@ -3,6 +3,7 @@ import path from "node:path";
 import { PERICIAS_URL } from "@/lib/contact";
 import { navLinks } from "@/lib/pages";
 import { serviceCards, servicePages } from "@/lib/content";
+import { HOME_DESCRIPTION } from "@/lib/seo";
 import { topicPages } from "@/lib/topic-pages";
 
 function assetExists(src: string) {
@@ -10,6 +11,19 @@ function assetExists(src: string) {
 }
 
 describe("contenido", () => {
+  it("mantiene las meta descripciones entre 25 y 160 caracteres", () => {
+    const descriptions = [
+      HOME_DESCRIPTION,
+      ...Object.values(servicePages).map((page) => page.description),
+      ...Object.values(topicPages).map((page) => page.description),
+    ];
+
+    for (const description of descriptions) {
+      expect(description.length).toBeGreaterThanOrEqual(25);
+      expect(description.length).toBeLessThanOrEqual(160);
+    }
+  });
+
   it("hace coincidir la navegación, las fichas internas y las páginas de servicio", () => {
     const paths = Object.values(servicePages)
       .map((page) => page.path)
@@ -58,7 +72,6 @@ describe("contenido", () => {
     ];
 
     for (const page of Object.values(topicPages)) {
-      expect(page.description.length).toBeLessThanOrEqual(200);
       expect(page.metadataTitle.length).toBeLessThanOrEqual(60);
       expect(page.highlights.items).toHaveLength(3);
       expect(page.steps.items.length).toBeGreaterThan(0);

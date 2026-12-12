@@ -63,7 +63,7 @@ export const topicPages: Record<TopicKey, TopicPageContent> = {
       "Evaluaciones de ingreso adaptadas al puesto, con coordinación ágil y resultados organizados.",
     metadataTitle: "Exámenes preocupacionales en Mar del Plata",
     description:
-      "Exámenes preocupacionales para empresas en Mar del Plata, adaptados al puesto de trabajo, con ingresos individuales o grupales e informe de aptitud. Solicite su cotización.",
+      "Exámenes preocupacionales para empresas en Mar del Plata: estudios según el puesto, ingresos individuales o grupales e informe de aptitud. Pida cotización.",
     eyebrow: "SALUD LABORAL",
     title: "Exámenes preocupacionales para empresas en Mar del Plata",
     lede: "Evaluamos las condiciones de salud relevantes para el ingreso, con un circuito coordinado y documentación clara para la empresa.",
@@ -193,7 +193,7 @@ export const topicPages: Record<TopicKey, TopicPageContent> = {
       "Atención ambulatoria de siniestros laborales: derivación de la ART, documentación y seguimiento.",
     metadataTitle: "Accidentes de trabajo y ART en Mar del Plata",
     description:
-      "Atención ambulatoria por accidentes de trabajo en Mar del Plata: qué hacer ante un siniestro, cómo funciona la derivación de la ART, qué documentación llevar y horarios de atención.",
+      "Accidentes de trabajo en Mar del Plata: qué hacer ante un siniestro, cómo es la derivación de la ART, qué documentación llevar y horarios de atención.",
     eyebrow: "ACCIDENTES DE TRABAJO",
     title: "Atención ambulatoria por accidentes de trabajo y ART",
     lede: "Qué hacer ante un accidente laboral, cómo funciona la derivación de la ART y qué llevar a la consulta en la Policlínica, en Mar del Plata.",
